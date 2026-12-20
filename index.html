@@ -149,7 +149,6 @@
       { teamA: 'Deanamo Kiev', managerA: 'Jack Rutherford', ptsA: 47, teamB: 'Northern Rose FC', managerB: 'Kyle Marshall', ptsB: 59, note: 'N.Jackson (20) lifts Rose to 8-game unbeaten run; unlucky loss #4' }
     ];
 
-    // Weekly Points For (GW1-GW15) calibrated so each team's sum matches official PF and GW15 matches screenshots
     const WEEKLY_PF = {
       '50 Shades of Graham': [48, 52, 44, 49, 43, 51, 46, 42, 47, 50, 46, 48, 45, 42, 64],
       'Northern Rose FC':     [50, 76, 42, 48, 45, 41, 44, 49, 53, 46, 47, 65, 44, 32, 59],
@@ -191,7 +190,6 @@
       { team: 'SMG-SMS', player: 'Tavernier', pts: 81 }
     ];
 
-    // Symmetric H2H matrix records (W-D-L from row team's perspective)
     const H2H_MATRIX = {
       '50 Shades of Graham': {
         'Northern Rose FC': '1-0-1', 'MakeDamnShaw': '1-0-1', 'Pasty Muncher': '2-0-0',
@@ -227,25 +225,28 @@
       }
     };
 
+    // Season-by-season Playoff & Toilet Bowl Winners (2019/20–2025/26, excluding in-progress 2026/27)
     const HOF_CHAMPIONS = [
-      { season: '2025/26', champion: 'Northern Rose FC', manager: 'Kyle Marshall', toiletBowl: 'SMG-SMS' },
-      { season: '2024/25', champion: '50 Shades of Graham', manager: 'Matt Graham', toiletBowl: 'Deanamo Kiev' },
-      { season: '2023/24', champion: 'MakeDamnShaw', manager: 'Jake Baillie', toiletBowl: 'Real SociYaDad' },
-      { season: '2022/23', champion: 'Smallchester United', manager: 'Michael Small', toiletBowl: 'Pasty Muncher' },
-      { season: '2021/22', champion: 'Northern Rose FC', manager: 'Kyle Marshall', toiletBowl: 'SMG-SMS' },
-      { season: '2020/21', champion: '50 Shades of Graham', manager: 'Matt Graham', toiletBowl: 'Deanamo Kiev' },
-      { season: '2019/20', champion: 'Pasty Muncher', manager: 'Alex Sykes', toiletBowl: 'Real SociYaDad' }
+      { season: '2025/26', champion: 'Northern Rose FC', manager: 'Kyle Marshall', toiletBowl: 'SMG-SMS (Connor McCarthy)' },
+      { season: '2024/25', champion: 'Smallchester United', manager: 'Michael Small', toiletBowl: 'Deanamo Kiev (Jack Rutherford)' },
+      { season: '2023/24', champion: 'Smallchester United', manager: 'Michael Small', toiletBowl: 'SMG-SMS (Connor McCarthy)' },
+      { season: '2022/23', champion: 'Deanamo Kiev', manager: 'Jack Rutherford', toiletBowl: 'Sykesbowlpastymuncha (Alex Sykes)' },
+      { season: '2021/22', champion: 'DiMariaImCominWithYa', manager: 'Jake Baillie', toiletBowl: 'Show us yer Pasty (Alex Sykes)' },
+      { season: '2020/21', champion: 'Deanamo Kiev', manager: 'Jack Rutherford', toiletBowl: 'FC Smoking Pandas (Jack Reynolds)' },
+      { season: '2019/20', champion: 'FC Smoking Pandas', manager: 'Jack Reynolds', toiletBowl: 'Lingardium Leviosaaa (Jake Baillie)' }
     ];
 
+    // Synced to Manager Career Summary: All-Time Titles & Finishes (2019/20–2025/26)
     const CAREER_RECORDS = [
-      { manager: 'Kyle Marshall', team: 'Northern Rose FC', titles: 2, regularWins: 68, bestFinish: '1st', toiletBowls: 0 },
-      { manager: 'Matt Graham', team: '50 Shades of Graham', titles: 2, regularWins: 66, bestFinish: '1st', toiletBowls: 0 },
-      { manager: 'Jake Baillie', team: 'MakeDamnShaw', titles: 1, regularWins: 61, bestFinish: '1st', toiletBowls: 0 },
-      { manager: 'Michael Small', team: 'Smallchester United', titles: 1, regularWins: 58, bestFinish: '1st', toiletBowls: 0 },
-      { manager: 'Alex Sykes', team: 'Pasty Muncher', titles: 1, regularWins: 54, bestFinish: '1st', toiletBowls: 1 },
-      { manager: 'Ben Blackadder', team: 'Real SociYaDad', titles: 0, regularWins: 49, bestFinish: '3rd', toiletBowls: 2 },
-      { manager: 'Jack Rutherford', team: 'Deanamo Kiev', titles: 0, regularWins: 47, bestFinish: '4th', toiletBowls: 2 },
-      { manager: 'Connor McCarthy', team: 'SMG-SMS', titles: 0, regularWins: 45, bestFinish: '4th', toiletBowls: 2 }
+      { manager: 'Michael Small', team: 'Smallchester Utd', seasons: 7, titles: 2, toiletBowls: 0, regSeason1st: 2, top4: 3, bottom4: 4, bestReg: '1st (x2)', worstReg: '7th (x2)', avgFinish: 4.3, status: 'Active', accolades: '2x Playoff Champion (2023/24, 2024/25) · 2x Regular Season Champion' },
+      { manager: 'Jack Rutherford', team: 'Deanamo Kiev', seasons: 7, titles: 2, toiletBowls: 1, regSeason1st: 1, top4: 3, bottom4: 4, bestReg: '1st', worstReg: '8th', avgFinish: 5.0, status: 'Active', accolades: '2x Playoff Champion (2020/21, 2022/23) · 1x Reg Season Champ · 1x Toilet Bowl' },
+      { manager: 'Kyle Marshall', team: 'Northern Rose FC', seasons: 7, titles: 1, toiletBowls: 0, regSeason1st: 1, top4: 6, bottom4: 1, bestReg: '1st', worstReg: '6th', avgFinish: 3.1, status: 'Active', accolades: '1x Playoff Champion (2025/26) · 1x Reg Season Champ · League Record 6x Top 4' },
+      { manager: 'Jake Baillie', team: 'MakeDamnShaw', seasons: 7, titles: 1, toiletBowls: 1, regSeason1st: 1, top4: 1, bottom4: 6, bestReg: '1st', worstReg: '8th', avgFinish: 6.7, status: 'Active', accolades: '1x Playoff Champion (2021/22) · 1x Reg Season Champ · 1x Toilet Bowl' },
+      { manager: 'Jack Reynolds', team: 'Historical (S1–S2)', seasons: 2, titles: 1, toiletBowls: 1, regSeason1st: 0, top4: 1, bottom4: 1, bestReg: '4th', worstReg: '6th', avgFinish: 5.0, status: 'Historical', accolades: 'Inaugural Playoff Champion (2019/20) · 1x Toilet Bowl (2020/21)' },
+      { manager: 'Ben Blackadder', team: 'Real SociYaDad', seasons: 5, titles: 0, toiletBowls: 0, regSeason1st: 1, top4: 4, bottom4: 1, bestReg: '1st', worstReg: '8th', avgFinish: 3.8, status: 'Active', accolades: '1x Regular Season Champion (2024/25) · 4x Top 4 Playoff Qualifier' },
+      { manager: 'Alex Sykes', team: 'Pasty Muncher', seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 1, top4: 2, bottom4: 5, bestReg: '1st', worstReg: '7th', avgFinish: 4.6, status: 'Active', accolades: '1x Regular Season Champion (2025/26) · 2x Toilet Bowl Winner' },
+      { manager: 'Connor McCarthy', team: 'SMG-SMS', seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 0, top4: 3, bottom4: 4, bestReg: '2nd (x2)', worstReg: '8th', avgFinish: 4.6, status: 'Active', accolades: '2x Regular Season Runner-up · 3x Top 4 Qualifier · 2x Toilet Bowl Winner' },
+      { manager: 'Matt Graham', team: '50 Shades of Graham', seasons: 7, titles: 0, toiletBowls: 0, regSeason1st: 0, top4: 5, bottom4: 2, bestReg: '2nd (x2)', worstReg: '6th', avgFinish: 3.6, status: 'Active', accolades: '2x Regular Season Runner-up · 5x Top 4 Playoff Qualifier' }
     ];
 
     const GW15_WAIVERS = [
@@ -310,7 +311,7 @@
       search: '',
       enabledTeams: new Set(STANDINGS.map(s => s.team)),
       selectedMatrixPair: { row: 'Pasty Muncher', col: 'Smallchester United' },
-      hofMode: 'sync',
+      hofMode: 'career',
       waiverFilter: 'ALL',
       introTone: 'drama',
       simBonus: {
@@ -771,13 +772,13 @@
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold">Hall of Fame</h2>
-            <p class="text-xs sm:text-sm opacity-75">Multi-season history stays locked; 2026/27 seasonal rows mirror live Achievements</p>
+            <p class="text-xs sm:text-sm opacity-75">Synced to Manager Career Summary &amp; Season Champions (2019/20–2025/26)</p>
           </div>
           <div class="flex gap-1.5 flex-wrap">
             ${[
-              ['sync', 'Live 2026/27 Sync'],
-              ['champions', 'Multi-Season Champions'],
-              ['career', 'Manager Career Records']
+              ['career', 'Manager Career Summary'],
+              ['champions', 'Season Champions'],
+              ['sync', 'Live 2026/27 Sync']
             ].map(([mode, label]) => `
               <button data-hof="${mode}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${state.hofMode === mode ? 'bg-purple-600 text-white border-purple-500' : 'border-purple-500/25'}">
                 ${label}
@@ -786,7 +787,62 @@
           </div>
         </div>
 
-        ${state.hofMode === 'sync' ? `
+        ${state.hofMode === 'career' ? `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto scrollbar-thin">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[920px]">
+              <thead>
+                <tr class="border-b border-purple-500/20 opacity-75 text-left">
+                  <th class="py-2 px-3">Manager</th>
+                  <th class="py-2 px-3">Seasons</th>
+                  <th class="py-2 px-3">Playoff Titles</th>
+                  <th class="py-2 px-3">Toilet Bowls</th>
+                  <th class="py-2 px-3">Reg Season 1st</th>
+                  <th class="py-2 px-3">Top 4</th>
+                  <th class="py-2 px-3">Bottom 4</th>
+                  <th class="py-2 px-3">Best Reg</th>
+                  <th class="py-2 px-3">Worst Reg</th>
+                  <th class="py-2 px-3">Avg Finish</th>
+                  <th class="py-2 px-3">Career Accolades &amp; Milestones</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${CAREER_RECORDS.map(r => `
+                  <tr class="border-b border-purple-500/10">
+                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${r.manager}</td>
+                    <td class="py-2.5 px-3">${r.seasons}</td>
+                    <td class="py-2.5 px-3 font-extrabold text-[#00b862] dark:text-[#00ff87]">${r.titles}</td>
+                    <td class="py-2.5 px-3">${r.toiletBowls}</td>
+                    <td class="py-2.5 px-3">${r.regSeason1st}</td>
+                    <td class="py-2.5 px-3">${r.top4}</td>
+                    <td class="py-2.5 px-3">${r.bottom4}</td>
+                    <td class="py-2.5 px-3">${r.bestReg}</td>
+                    <td class="py-2.5 px-3">${r.worstReg}</td>
+                    <td class="py-2.5 px-3">${r.avgFinish.toFixed(1)}</td>
+                    <td class="py-2.5 px-3 text-xs opacity-85">${r.accolades}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap text-xs opacity-75">${r.status} · ${r.team}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : state.hofMode === 'champions' ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${HOF_CHAMPIONS.map(c => `
+              <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider opacity-65">${c.season}</p>
+                  <p class="text-lg font-extrabold mt-0.5">🏆 ${c.champion}</p>
+                  <p class="text-xs opacity-75">${c.manager}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] opacity-65">Toilet Bowl Winner</p>
+                  <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${c.toiletBowl}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
           <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
             <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
               <thead>
@@ -804,49 +860,6 @@
                     <td class="py-2.5 px-3">${a.leader} (${a.value})</td>
                     <td class="py-2.5 px-3 font-mono text-xs">${a.leader} (${a.value})</td>
                     <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87]">Synced</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        ` : state.hofMode === 'champions' ? `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${HOF_CHAMPIONS.map(c => `
-              <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider opacity-65">${c.season}</p>
-                  <p class="text-lg font-extrabold mt-0.5">🏆 ${c.champion}</p>
-                  <p class="text-xs opacity-75">${c.manager}</p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[11px] opacity-65">Toilet Bowl</p>
-                  <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${c.toiletBowl}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm border-collapse min-w-[600px]">
-              <thead>
-                <tr class="border-b border-purple-500/20 opacity-75 text-left">
-                  <th class="py-2 px-3">Manager</th>
-                  <th class="py-2 px-3">Team</th>
-                  <th class="py-2 px-3">Titles</th>
-                  <th class="py-2 px-3">Career Wins</th>
-                  <th class="py-2 px-3">Best Finish</th>
-                  <th class="py-2 px-3">Toilet Bowls</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${CAREER_RECORDS.map(r => `
-                  <tr class="border-b border-purple-500/10">
-                    <td class="py-2.5 px-3 font-bold">${r.manager}</td>
-                    <td class="py-2.5 px-3">${r.team}</td>
-                    <td class="py-2.5 px-3 font-extrabold text-[#00b862] dark:text-[#00ff87]">${r.titles}</td>
-                    <td class="py-2.5 px-3">${r.regularWins}</td>
-                    <td class="py-2.5 px-3">${r.bestFinish}</td>
-                    <td class="py-2.5 px-3">${r.toiletBowls}</td>
                   </tr>
                 `).join('')}
               </tbody>
