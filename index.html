@@ -225,7 +225,6 @@
       }
     };
 
-    // Season-by-season Playoff & Toilet Bowl Winners (2019/20–2025/26, excluding in-progress 2026/27)
     const HOF_CHAMPIONS = [
       { season: '2025/26', champion: 'Northern Rose FC', manager: 'Kyle Marshall', toiletBowl: 'SMG-SMS (Connor McCarthy)' },
       { season: '2024/25', champion: 'Smallchester United', manager: 'Michael Small', toiletBowl: 'Deanamo Kiev (Jack Rutherford)' },
@@ -236,7 +235,6 @@
       { season: '2019/20', champion: 'FC Smoking Pandas', manager: 'Jack Reynolds', toiletBowl: 'Lingardium Leviosaaa (Jake Baillie)' }
     ];
 
-    // Synced to Manager Career Summary: All-Time Titles & Finishes (2019/20–2025/26)
     const CAREER_RECORDS = [
       { manager: 'Michael Small', team: 'Smallchester Utd', seasons: 7, titles: 2, toiletBowls: 0, regSeason1st: 2, top4: 3, bottom4: 4, bestReg: '1st (x2)', worstReg: '7th (x2)', avgFinish: 4.3, status: 'Active', accolades: '2x Playoff Champion (2023/24, 2024/25) · 2x Regular Season Champion' },
       { manager: 'Jack Rutherford', team: 'Deanamo Kiev', seasons: 7, titles: 2, toiletBowls: 1, regSeason1st: 1, top4: 3, bottom4: 4, bestReg: '1st', worstReg: '8th', avgFinish: 5.0, status: 'Active', accolades: '2x Playoff Champion (2020/21, 2022/23) · 1x Reg Season Champ · 1x Toilet Bowl' },
@@ -313,17 +311,7 @@
       selectedMatrixPair: { row: 'Pasty Muncher', col: 'Smallchester United' },
       hofMode: 'career',
       waiverFilter: 'ALL',
-      introTone: 'drama',
-      simBonus: {
-        '50 Shades of Graham': 0,
-        'Northern Rose FC': 0,
-        'MakeDamnShaw': 0,
-        'Pasty Muncher': 0,
-        'Smallchester United': 0,
-        'Real SociYaDad': 0,
-        'Deanamo Kiev': 0,
-        'SMG-SMS': 0
-      }
+      introTone: 'drama'
     };
 
     function showToast(msg) {
@@ -584,23 +572,26 @@
     }
 
     function renderPlayoffs() {
-      const projected = STANDINGS.map(s => ({
-        ...s,
-        simTotal: s.pf + (Number(state.simBonus[s.team]) || 0)
-      })).sort((a, b) => b.simTotal - a.simTotal || b.h2h - a.h2h);
+      const ordered = [...STANDINGS].sort((a, b) => a.rank - b.rank);
+      const champSeeds = ordered.slice(0, 4);
+      const toiletSeeds = ordered.slice(4, 8);
 
-      const champSF1 = [projected[0], projected[3]];
-      const champSF2 = [projected[1], projected[2]];
-      const toiletSF1 = [projected[4], projected[7]];
-      const toiletSF2 = [projected[5], projected[6]];
+      const champSF1 = [champSeeds[0], champSeeds[3]];
+      const champSF2 = [champSeeds[1], champSeeds[2]];
+      const toiletSF1 = [toiletSeeds[0], toiletSeeds[3]];
+      const toiletSF2 = [toiletSeeds[1], toiletSeeds[2]];
 
       const view = document.getElementById('view-playoffs');
       view.innerHTML = `
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <h2 class="text-xl font-bold">Playoff Picture & What-If Score Simulator</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-bold">Live Playoff &amp; Toilet Bowl Picture</h2>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87] border border-[#00ff87]/40">
+              Current Standings · GW15
+            </span>
+          </div>
           <p class="text-xs sm:text-sm opacity-75">
-            Format note: Semi-Finals & Finals run as <strong>GW36–37 two-leg aggregates</strong>, with <strong>GW38 single-leg</strong> deciders/placement ties.
-            Adjust hypothetical GW36–38 points below to preview projected matchups.
+            As the league stands after Gameweek 15. Semi-Finals &amp; Finals run as <strong>GW36–37 two-leg aggregates</strong>, with <strong>GW38 single-leg</strong> deciders/placement ties.
           </p>
         </div>
 
@@ -608,67 +599,64 @@
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base text-[#00b862] dark:text-[#00ff87]">🏆 Championship Semi-Finals</h3>
-              <span class="text-xs opacity-70">Seeds 1–4</span>
+              <span class="text-xs opacity-70">Current Top 4</span>
             </div>
-            ${renderBracketMatch('SF1 · Projected 1st vs 4th', champSF1[0], champSF1[1])}
-            ${renderBracketMatch('SF2 · Projected 2nd vs 3rd', champSF2[0], champSF2[1])}
+            ${renderBracketMatch('SF1 · Seed 1 vs Seed 4', champSF1[0], champSF1[1])}
+            ${renderBracketMatch('SF2 · Seed 2 vs Seed 3', champSF2[0], champSF2[1])}
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base text-amber-500 dark:text-amber-300">🚽 Toilet Bowl Semi-Finals</h3>
-              <span class="text-xs opacity-70">Seeds 5–8</span>
+              <span class="text-xs opacity-70">Current Seeds 5–8</span>
             </div>
-            ${renderBracketMatch('TB-SF1 · Projected 5th vs 8th', toiletSF1[0], toiletSF1[1])}
-            ${renderBracketMatch('TB-SF2 · Projected 6th vs 7th', toiletSF2[0], toiletSF2[1])}
+            ${renderBracketMatch('TB-SF1 · Seed 5 vs Seed 8', toiletSF1[0], toiletSF1[1])}
+            ${renderBracketMatch('TB-SF2 · Seed 6 vs Seed 7', toiletSF2[0], toiletSF2[1])}
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-bold text-base">Hypothetical GW36–38 Points Sliders</h3>
-            <button id="reset-sim" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600/20 border border-purple-500/40 cursor-pointer">Reset Simulator</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${STANDINGS.map(s => {
-              const val = state.simBonus[s.team];
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-bold text-base">Current Seedings Snapshot</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${ordered.map(s => {
+              const inChamp = s.rank <= 4;
               return `
-                <div class="p-3 rounded-xl bg-black/5 dark:bg-white/5 space-y-1.5">
-                  <div class="flex justify-between text-xs sm:text-sm font-semibold">
-                    <span>${s.team}</span>
-                    <span class="tabular-nums">${s.pf} + ${val} = <strong>${s.pf + val}</strong></span>
+                <div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black uppercase tracking-wider ${inChamp ? 'text-[#00b862] dark:text-[#00ff87]' : 'text-amber-500 dark:text-amber-300'}">
+                      Seed ${s.rank} · ${inChamp ? 'Playoffs' : 'Toilet Bowl'}
+                    </span>
+                    <span class="text-xs font-bold tabular-nums">${s.h2h} pts</span>
                   </div>
-                  <input type="range" min="0" max="220" step="5" value="${val}" data-sim="${s.team}" class="w-full accent-purple-500 cursor-pointer" />
+                  <p class="font-extrabold text-sm">${s.team}</p>
+                  <p class="text-xs opacity-70">${s.manager} · ${s.w}-${s.d}-${s.l} · ${s.pf} PF</p>
                 </div>
               `;
             }).join('')}
           </div>
         </div>
       `;
-
-      view.querySelectorAll('[data-sim]').forEach(inp => {
-        inp.addEventListener('input', e => {
-          state.simBonus[e.target.dataset.sim] = Number(e.target.value);
-          renderPlayoffs();
-        });
-      });
-      document.getElementById('reset-sim').addEventListener('click', () => {
-        Object.keys(state.simBonus).forEach(k => state.simBonus[k] = 0);
-        renderPlayoffs();
-      });
     }
 
     function renderBracketMatch(label, a, b) {
       return `
-        <div class="rounded-xl border border-purple-500/20 p-3 space-y-2 bg-black/5 dark:bg-white/5">
+        <div class="rounded-xl border border-purple-500/20 p-3.5 space-y-2.5 bg-black/5 dark:bg-white/5">
           <p class="text-[11px] uppercase tracking-wider font-bold opacity-65">${label}</p>
-          <div class="flex items-center justify-between text-sm font-semibold">
-            <span>${a.team}</span>
-            <span class="tabular-nums opacity-80">${a.simTotal} pts</span>
+          <div class="flex items-center justify-between text-sm font-semibold gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-black opacity-60">#${a.rank}</span>
+              <span class="truncate">${a.team}</span>
+              <span class="text-xs opacity-65 hidden sm:inline">(${a.manager})</span>
+            </div>
+            <span class="tabular-nums opacity-85 shrink-0">${a.h2h} pts · ${a.pf} PF</span>
           </div>
-          <div class="flex items-center justify-between text-sm font-semibold">
-            <span>${b.team}</span>
-            <span class="tabular-nums opacity-80">${b.simTotal} pts</span>
+          <div class="flex items-center justify-between text-sm font-semibold gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-black opacity-60">#${b.rank}</span>
+              <span class="truncate">${b.team}</span>
+              <span class="text-xs opacity-65 hidden sm:inline">(${b.manager})</span>
+            </div>
+            <span class="tabular-nums opacity-85 shrink-0">${b.h2h} pts · ${b.pf} PF</span>
           </div>
         </div>
       `;
