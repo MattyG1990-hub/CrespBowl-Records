@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crespbowl Records — Gameweek 15 Dashboard</title>
+  <title>Crespbowl Records — Gameweek 16 Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,17 +11,8 @@
       theme: {
         extend: {
           colors: {
-            plum: {
-              950: '#160524',
-              900: '#24083a',
-              800: '#370c57',
-              700: '#4e127a',
-              500: '#7c2ae8',
-            },
-            mint: {
-              400: '#00ff87',
-              500: '#00d972',
-            }
+            plum: { 950: '#160524', 900: '#24083a', 800: '#370c57', 700: '#4e127a', 500: '#7c2ae8' },
+            mint: { 400: '#00ff87', 500: '#00d972' }
           }
         }
       }
@@ -56,64 +47,41 @@
     .broadcast-banner {
       background: linear-gradient(120deg, #24083a 0%, #3d0b66 48%, #0c2f38 100%);
     }
-    .scrollbar-thin::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-      background: rgba(139, 92, 246, 0.4);
-      border-radius: 9999px;
-    }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-200">
   <div id="app" class="min-h-screen flex flex-col">
-    <!-- Broadcast Header -->
     <header class="broadcast-banner text-white border-b border-white/10 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl shadow-inner">
-              🏆
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl shadow-inner">🏆</div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Crespbowl Records</h1>
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/40">
-                  2026/27 Synced · GW15
+                  2026/27 Synced · GW16
                 </span>
               </div>
-              <p class="text-xs sm:text-sm text-purple-100/80">
-                After Gameweek 15 (Head-to-Head) · 8-Manager FPL Draft League
-              </p>
+              <p class="text-xs sm:text-sm text-purple-100/80">After Gameweek 16 (Head-to-Head) · 8-Manager FPL Draft League</p>
             </div>
           </div>
-
-          <div class="flex items-center gap-2">
-            <button
-              id="theme-toggle"
-              type="button"
-              class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer"
-              aria-label="Toggle color theme"
-            >
-              ☀️ Light Mode
-            </button>
-          </div>
+          <button id="theme-toggle" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer">
+            ☀️ Light Mode
+          </button>
         </div>
-
-        <!-- Responsive Navigation Tabs -->
-        <nav class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-1" role="tablist" aria-label="Dashboard sections">
+        <nav class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-1" role="tablist">
           <button data-tab="dashboard" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">Dashboard</button>
           <button data-tab="playoffs" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">Playoffs</button>
           <button data-tab="achievements" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">Achievements</button>
           <button data-tab="halloffame" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">Hall of Fame</button>
           <button data-tab="transactions" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">Transactions & GK Watch</button>
-          <button data-tab="export" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">GW15 Update & Export</button>
+          <button data-tab="export" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">GW16 Update & Export</button>
         </nav>
       </div>
     </header>
-
-    <!-- Main Content -->
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
       <section id="view-dashboard" class="tab-view space-y-6"></section>
       <section id="view-playoffs" class="tab-view hidden space-y-6"></section>
@@ -122,108 +90,78 @@
       <section id="view-transactions" class="tab-view hidden space-y-6"></section>
       <section id="view-export" class="tab-view hidden space-y-6"></section>
     </main>
-
-    <!-- Toast Feedback -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-plum-900 text-white text-sm font-medium border border-purple-400/30 shadow-xl"></div>
   </div>
-
   <script>
-    // =========================================================================
-    // 1. AUTHORITATIVE GAMEWEEK 15 LEAGUE DATA
-    // =========================================================================
     const STANDINGS = [
-      { rank: 1, team: '50 Shades of Graham', manager: 'Matt Graham', color: '#a855f7', p: 15, w: 10, d: 0, l: 5, h2h: 30, pf: 717, pa: 584, pd: 133, ppg: 47.80, form: ['W','W','L','W','W'] },
-      { rank: 2, team: 'Northern Rose FC', manager: 'Kyle Marshall', color: '#00ff87', p: 15, w: 9, d: 2, l: 4, h2h: 29, pf: 718, pa: 619, pd: 99, ppg: 47.87, form: ['D','W','W','W','W'] },
-      { rank: 3, team: 'MakeDamnShaw', manager: 'Jake Baillie', color: '#38bdf8', p: 15, w: 8, d: 0, l: 7, h2h: 24, pf: 680, pa: 670, pd: 10, ppg: 45.33, form: ['W','L','L','L','L'] },
-      { rank: 4, team: 'Pasty Muncher', manager: 'Alex Sykes', color: '#f59e0b', p: 15, w: 8, d: 0, l: 7, h2h: 24, pf: 599, pa: 701, pd: -102, ppg: 39.93, form: ['W','L','W','L','W'] },
-      { rank: 5, team: 'Smallchester United', manager: 'Michael Small', color: '#f43f5e', p: 15, w: 7, d: 1, l: 7, h2h: 22, pf: 682, pa: 687, pd: -5, ppg: 45.47, form: ['D','W','W','W','L'] },
-      { rank: 6, team: 'Real SociYaDad', manager: 'Ben Blackadder', color: '#fb7185', p: 15, w: 6, d: 0, l: 9, h2h: 18, pf: 631, pa: 709, pd: -78, ppg: 42.07, form: ['L','L','W','W','L'] },
-      { rank: 7, team: 'Deanamo Kiev', manager: 'Jack Rutherford', color: '#2dd4bf', p: 15, w: 5, d: 1, l: 9, h2h: 16, pf: 646, pa: 641, pd: 5, ppg: 43.07, form: ['L','W','L','L','L'] },
-      { rank: 8, team: 'SMG-SMS', manager: 'Connor McCarthy', color: '#c084fc', p: 15, w: 5, d: 0, l: 10, h2h: 15, pf: 609, pa: 671, pd: -62, ppg: 40.60, form: ['L','L','L','L','W'] }
+      { rank: 1, team: "50 Shades of Graham", manager: "Matt Graham", color: "#a855f7", p: 16, w: 11, d: 0, l: 5, h2h: 33, pf: 793, pa: 638, pd: 155, ppg: 49.56, form: ["W","L","W","W","W"] },
+      { rank: 2, team: "Northern Rose FC", manager: "Kyle Marshall", color: "#00ff87", p: 16, w: 9, d: 2, l: 5, h2h: 29, pf: 758, pa: 664, pd: 94, ppg: 47.38, form: ["W","W","W","W","L"] },
+      { rank: 3, team: "Pasty Muncher", manager: "Alex Sykes", color: "#f59e0b", p: 16, w: 9, d: 0, l: 7, h2h: 27, pf: 643, pa: 740, pd: -97, ppg: 40.19, form: ["L","W","L","W","W"] },
+      { rank: 4, team: "Smallchester United", manager: "Michael Small", color: "#f43f5e", p: 16, w: 8, d: 1, l: 7, h2h: 25, pf: 740, pa: 716, pd: 24, ppg: 46.25, form: ["W","W","W","L","W"] },
+      { rank: 5, team: "MakeDamnShaw", manager: "Jake Baillie", color: "#38bdf8", p: 16, w: 8, d: 0, l: 8, h2h: 24, pf: 719, pa: 714, pd: 5, ppg: 44.94, form: ["L","L","L","L","L"] },
+      { rank: 6, team: "Real SociYaDad", manager: "Ben Blackadder", color: "#fb7185", p: 16, w: 7, d: 0, l: 9, h2h: 21, pf: 676, pa: 749, pd: -73, ppg: 42.25, form: ["L","W","W","L","W"] },
+      { rank: 7, team: "Deanamo Kiev", manager: "Jack Rutherford", color: "#2dd4bf", p: 16, w: 5, d: 1, l: 10, h2h: 16, pf: 675, pa: 699, pd: -24, ppg: 42.19, form: ["W","L","L","L","L"] },
+      { rank: 8, team: "SMG-SMS", manager: "Connor McCarthy", color: "#c084fc", p: 16, w: 5, d: 0, l: 11, h2h: 15, pf: 663, pa: 747, pd: -84, ppg: 41.44, form: ["L","L","L","W","L"] }
     ];
 
-    const GW15_MATCHES = [
-      { teamA: 'Pasty Muncher', managerA: 'Alex Sykes', ptsA: 56, teamB: 'Smallchester United', managerB: 'Michael Small', ptsB: 40, note: 'First 3-0 H2H sweep of 2026/27; Ødegaard (15) & Mateta (13)' },
-      { teamA: 'SMG-SMS', managerA: 'Connor McCarthy', ptsA: 51, teamB: 'MakeDamnShaw', managerB: 'Jake Baillie', ptsB: 44, note: 'Snaps 7-game losing streak; Gomez (11) leads the way' },
-      { teamA: 'Real SociYaDad', managerA: 'Ben Blackadder', ptsA: 38, teamB: '50 Shades of Graham', managerB: 'Matt Graham', ptsB: 64, note: 'GW15 high score; Alysson (13), Kelleher (11), Delap (11)' },
-      { teamA: 'Deanamo Kiev', managerA: 'Jack Rutherford', ptsA: 47, teamB: 'Northern Rose FC', managerB: 'Kyle Marshall', ptsB: 59, note: 'N.Jackson (20) lifts Rose to 8-game unbeaten run; unlucky loss #4' }
+    const GW16_MATCHES = [
+      { teamA: "Smallchester United", managerA: "Michael Small", ptsA: 58, teamB: "Deanamo Kiev", managerB: "Jack Rutherford", ptsB: 29, note: "Silva (10), Groß (8), Verbruggen (8) power dominant win" },
+      { teamA: "Northern Rose FC", managerA: "Kyle Marshall", ptsA: 40, teamB: "Real SociYaDad", managerB: "Ben Blackadder", ptsB: 45, note: "Barnes (18) fires Real SociYaDad to upset; Rose's 8-game unbeaten run ends" },
+      { teamA: "50 Shades of Graham", managerA: "Matt Graham", ptsA: 76, teamB: "SMG-SMS", managerB: "Connor McCarthy", ptsB: 54, note: "GW16 high score; B.Fernandes (15), Alysson (15), De Cuyper (14); Gakpo (15) on bench" },
+      { teamA: "MakeDamnShaw", managerA: "Jake Baillie", ptsA: 39, teamB: "Pasty Muncher", managerB: "Alex Sykes", ptsB: 44, note: "Haaland (13) & Boscagli (9) lift Pasty Muncher; Manzambi (11) benched by MakeDamnShaw" }
     ];
 
     const WEEKLY_PF = {
-      '50 Shades of Graham': [48, 52, 44, 49, 43, 51, 46, 42, 47, 50, 46, 48, 45, 42, 64],
-      'Northern Rose FC':     [50, 76, 42, 48, 45, 41, 44, 49, 53, 46, 47, 65, 44, 32, 59],
-      'MakeDamnShaw':         [49, 45, 48, 44, 52, 47, 46, 43, 45, 42, 44, 48, 43, 46, 44],
-      'Pasty Muncher':        [41, 38, 36, 42, 39, 44, 37, 41, 38, 35, 43, 24, 45, 43, 56],
-      'Smallchester United':  [47, 46, 20, 49, 45, 48, 44, 51, 47, 46, 45, 52, 48, 59, 40],
-      'Real SociYaDad':       [42, 44, 41, 43, 46, 39, 45, 40, 42, 44, 43, 47, 41, 46, 38],
-      'Deanamo Kiev':         [44, 42, 46, 41, 43, 40, 45, 42, 39, 44, 41, 46, 43, 51, 47],
-      'SMG-SMS':              [41, 39, 42, 38, 40, 43, 37, 39, 41, 38, 40, 42, 40, 40, 51]
+      "50 Shades of Graham": [53,55,28,64,35,56,51,39,62,30,37,51,32,60,64,76],
+      "Northern Rose FC":    [47,76,37,45,46,31,34,48,54,51,50,65,43,32,59,40],
+      "Pasty Muncher":       [51,52,53,44,37,30,39,38,22,49,39,24,31,34,56,44],
+      "Smallchester United": [43,29,20,60,57,44,73,35,40,56,50,40,54,41,40,58],
+      "MakeDamnShaw":        [42,46,44,47,36,40,58,56,56,56,47,35,34,39,44,39],
+      "Real SociYaDad":      [26,38,50,40,70,48,41,40,44,32,38,37,49,40,38,45],
+      "Deanamo Kiev":        [63,35,40,49,45,50,39,48,39,52,32,45,28,34,47,29],
+      "SMG-SMS":             [58,39,52,67,34,27,53,43,30,29,32,41,30,23,51,54]
     };
 
     const ACHIEVEMENTS = [
-      { id: 'pf', icon: '👑', title: 'Highest Total Season Points', leader: 'Northern Rose FC', value: '718 pts', detail: 'Leads league PF by +1 over 50 Shades', changedGW15: true },
-      { id: 'pa', icon: '📉', title: 'Most Points Conceded', leader: 'Real SociYaDad', value: '709 pts against', detail: 'Overtakes Pasty Muncher (701 PA)', changedGW15: true },
-      { id: 'highGW', icon: '🔥', title: 'Highest Single GW Score', leader: 'Northern Rose FC', value: '76 (GW2)', detail: 'Season-best broadcast tally', changedGW15: false },
-      { id: 'lowGW', icon: '❄️', title: 'Lowest Single GW Score', leader: 'Smallchester United', value: '20 (GW3)', detail: 'Season-low outing', changedGW15: false },
-      { id: 'playerGW', icon: '⚡', title: 'Highest Individual Player Score', leader: 'B.Fernandes', value: '23 (GW2)', detail: 'N.Jackson hit 20 in GW15', changedGW15: false },
-      { id: 'unbeaten', icon: '🔥', title: 'Longest Unbeaten Run', leader: 'Northern Rose FC', value: '8 games (GW8–15)', detail: 'Active streak heading into GW16', changedGW15: true },
-      { id: 'dry', icon: '🥶', title: 'Longest Dry Spell', leader: 'SMG-SMS', value: '7 losses (GW8–14)', detail: 'Snapped with GW15 win vs MakeDamnShaw', changedGW15: false },
-      { id: 'nearly', icon: '🩹', title: 'Nearly Man', leader: 'Deanamo Kiev', value: '6 losses ≤5 pts', detail: 'Closest margin heartbreaks', changedGW15: false },
-      { id: 'unlucky', icon: '😭', title: 'Unluckiest Manager', leader: 'Deanamo Kiev & MakeDamnShaw', value: '4 unlucky losses', detail: 'Deanamo Kiev joined after 47-pt loss', changedGW15: true },
-      { id: 'bestTrade', icon: '🤝', title: 'Best Trade', leader: 'Calvert-Lewin', value: '33 pts', detail: '50 Shades of Graham (post-GW11 trade)', changedGW15: true },
-      { id: 'worstTrade', icon: '🚨', title: 'Worst Trade', leader: 'Saka', value: '0 pts', detail: 'Northern Rose FC (Gakpo broke tie on 3)', changedGW15: true },
-      { id: 'waiver', icon: '💎', title: 'Best Waiver Signing', leader: 'Groß', value: '77 pts', detail: 'Smallchester United (75 starter pts)', changedGW15: true },
-      { id: 'bench', icon: '🪑', title: 'Benchwarmer', leader: 'MakeDamnShaw', value: '178 pts', detail: 'Left on bench (+16 in GW15)', changedGW15: true },
-      { id: 'mvp', icon: '🏅', title: 'Overall Season MVP', leader: 'Haaland', value: '101 starter pts', detail: 'Pasty Muncher · Century club', changedGW15: true },
-      { id: 'h2h', icon: '🥊', title: 'Best H2H Record', leader: '50 Shades of Graham', value: '10-0-5 (30 pts)', detail: '66.7% win rate', changedGW15: true },
-      { id: 'sweep', icon: '🐰', title: 'Biggest Sweep', leader: 'Pasty Muncher', value: '3-0 vs Smallchester United (+27)', detail: 'First 3-0 sweep of 2026/27', changedGW15: true }
+      { id: "pf", icon: "👑", title: "Highest Total Season Points", leader: "50 Shades of Graham", value: "793 pts", detail: "Leads league PF by +35 over Northern Rose FC", changedGW16: true },
+      { id: "pa", icon: "📉", title: "Most Points Conceded", leader: "Real SociYaDad", value: "749 pts against", detail: "Leads league PA ahead of SMG-SMS (747)", changedGW16: true },
+      { id: "highGW", icon: "🔥", title: "Highest Single GW Score", leader: "Northern Rose FC", value: "76 (GW2)", detail: "50 Shades matched 76 in GW16", changedGW16: false },
+      { id: "lowGW", icon: "❄️", title: "Lowest Single GW Score", leader: "Smallchester United", value: "20 (GW3)", detail: "Season-low outing", changedGW16: false },
+      { id: "playerGW", icon: "⚡", title: "Highest Individual Player Score", leader: "B.Fernandes", value: "23 (GW2)", detail: "Barnes hit 18 in GW16", changedGW16: false },
+      { id: "unbeaten", icon: "🔥", title: "Longest Unbeaten Run", leader: "Northern Rose FC", value: "8 games (GW8–15)", detail: "Snapped by Real SociYaDad in GW16", changedGW16: false },
+      { id: "dry", icon: "🥶", title: "Longest Dry Spell", leader: "SMG-SMS", value: "7 losses (GW8–14)", detail: "Snapped in GW15; MakeDamnShaw now on 5-game L run", changedGW16: false },
+      { id: "nearly", icon: "🩹", title: "Nearly Man", leader: "Deanamo Kiev", value: "6 losses ≤5 pts", detail: "Closest margin heartbreaks", changedGW16: false },
+      { id: "unlucky", icon: "😭", title: "Unluckiest Manager", leader: "Deanamo Kiev & MakeDamnShaw", value: "4 unlucky losses", detail: "Lost H2H despite competitive GW totals", changedGW16: false },
+      { id: "bestTrade", icon: "🤝", title: "Best Trade", leader: "Calvert-Lewin", value: "33+ pts post-GW11", detail: "50 Shades of Graham (B.Fernandes: 26+ pts)", changedGW16: false },
+      { id: "worstTrade", icon: "🚨", title: "Worst Trade", leader: "Saka", value: "0 pts post-GW11", detail: "Northern Rose FC", changedGW16: false },
+      { id: "waiver", icon: "💎", title: "Best Waiver Signing", leader: "Groß", value: "83 starter pts", detail: "Smallchester United (GW3 waiver)", changedGW16: true },
+      { id: "bench", icon: "🪑", title: "Benchwarmer", leader: "MakeDamnShaw", value: "193 pts", detail: "Left on bench (+15 in GW16)", changedGW16: true },
+      { id: "mvp", icon: "🏅", title: "Overall Season MVP", leader: "Haaland", value: "114 starter pts", detail: "Pasty Muncher · Leads all teams", changedGW16: true },
+      { id: "h2h", icon: "🥊", title: "Best H2H Record", leader: "50 Shades of Graham", value: "11-0-5 (33 pts)", detail: "68.8% win rate", changedGW16: true },
+      { id: "sweep", icon: "🐰", title: "Biggest Sweep", leader: "50 Shades of Graham", value: "3-0 vs SMG-SMS (+70)", detail: "Dominant season rivalry edge", changedGW16: true }
     ];
 
     const TEAM_MVPS = [
-      { team: '50 Shades of Graham', player: 'De Cuyper', pts: 85 },
-      { team: 'Northern Rose FC', player: 'McBurnie', pts: 66 },
-      { team: 'MakeDamnShaw', player: 'Gabriel', pts: 81 },
-      { team: 'Pasty Muncher', player: 'Haaland', pts: 101 },
-      { team: 'Smallchester United', player: 'Groß', pts: 75 },
-      { team: 'Real SociYaDad', player: 'Barnes', pts: 80 },
-      { team: 'Deanamo Kiev', player: 'Muharemović', pts: 77 },
-      { team: 'SMG-SMS', player: 'Tavernier', pts: 81 }
+      { team: "MakeDamnShaw", player: "Gabriel", pts: 84 },
+      { team: "50 Shades of Graham", player: "De Cuyper", pts: 99 },
+      { team: "Pasty Muncher", player: "Haaland", pts: 114 },
+      { team: "Northern Rose FC", player: "McBurnie", pts: 66 },
+      { team: "Smallchester United", player: "Groß", pts: 83 },
+      { team: "Deanamo Kiev", player: "Muharemović", pts: 83 },
+      { team: "Real SociYaDad", player: "Barnes", pts: 98 },
+      { team: "SMG-SMS", player: "Tavernier", pts: 84 }
     ];
 
-    const H2H_MATRIX = {
-      '50 Shades of Graham': {
-        'Northern Rose FC': '1-0-1', 'MakeDamnShaw': '1-0-1', 'Pasty Muncher': '2-0-0',
-        'Smallchester United': '1-0-1', 'Real SociYaDad': '2-0-0', 'Deanamo Kiev': '2-0-0', 'SMG-SMS': '1-0-1'
-      },
-      'Northern Rose FC': {
-        '50 Shades of Graham': '1-0-1', 'MakeDamnShaw': '1-1-0', 'Pasty Muncher': '2-0-0',
-        'Smallchester United': '1-0-1', 'Real SociYaDad': '2-0-0', 'Deanamo Kiev': '1-1-0', 'SMG-SMS': '1-0-1'
-      },
-      'MakeDamnShaw': {
-        '50 Shades of Graham': '1-0-1', 'Northern Rose FC': '0-1-1', 'Pasty Muncher': '1-0-1',
-        'Smallchester United': '0-0-2', 'Real SociYaDad': '2-0-0', 'Deanamo Kiev': '2-0-0', 'SMG-SMS': '2-0-0'
-      },
-      'Pasty Muncher': {
-        '50 Shades of Graham': '0-0-2', 'Northern Rose FC': '0-0-2', 'MakeDamnShaw': '1-0-1',
-        'Smallchester United': '3-0-0', 'Real SociYaDad': '1-0-1', 'Deanamo Kiev': '1-0-1', 'SMG-SMS': '2-0-0'
-      },
-      'Smallchester United': {
-        '50 Shades of Graham': '1-0-1', 'Northern Rose FC': '1-0-1', 'MakeDamnShaw': '2-0-0',
-        'Pasty Muncher': '0-0-3', 'Real SociYaDad': '1-0-1', 'Deanamo Kiev': '1-1-0', 'SMG-SMS': '1-0-1'
-      },
-      'Real SociYaDad': {
-        '50 Shades of Graham': '0-0-2', 'Northern Rose FC': '0-0-2', 'MakeDamnShaw': '0-0-2',
-        'Pasty Muncher': '1-0-1', 'Smallchester United': '1-0-1', 'Deanamo Kiev': '2-0-0', 'SMG-SMS': '2-0-0'
-      },
-      'Deanamo Kiev': {
-        '50 Shades of Graham': '0-0-2', 'Northern Rose FC': '0-1-1', 'MakeDamnShaw': '0-0-2',
-        'Pasty Muncher': '1-0-1', 'Smallchester United': '0-1-1', 'Real SociYaDad': '0-0-2', 'SMG-SMS': '2-0-0'
-      },
-      'SMG-SMS': {
-        '50 Shades of Graham': '1-0-1', 'Northern Rose FC': '1-0-1', 'MakeDamnShaw': '0-0-2',
-        'Pasty Muncher': '0-0-2', 'Smallchester United': '1-0-1', 'Real SociYaDad': '0-0-2', 'Deanamo Kiev': '0-0-2'
-      }
-    };
+    const GK_GW16_CALLS = [
+      { team: "50 Shades of Graham", starter: "Petrović", sPts: 2, bench: "Kelleher", bPts: -4, verdict: "RIGHT" },
+      { team: "Northern Rose FC", starter: "Trafford", sPts: 6, bench: "Donnarumma", bPts: 3, verdict: "RIGHT" },
+      { team: "Pasty Muncher", starter: "Pickford", sPts: 1, bench: "Horníček", bPts: 2, verdict: "WRONG" },
+      { team: "Smallchester United", starter: "Verbruggen", sPts: 8, bench: "Kinsky", bPts: 2, verdict: "RIGHT" },
+      { team: "MakeDamnShaw", starter: "Sels", sPts: 2, bench: "Tzolakis", bPts: 0, verdict: "RIGHT" },
+      { team: "Real SociYaDad", starter: "A.Becker", sPts: 3, bench: "Roefs", bPts: 1, verdict: "RIGHT" },
+      { team: "Deanamo Kiev", starter: "Raya", sPts: 2, bench: "Martinez", bPts: 1, verdict: "RIGHT" },
+      { team: "SMG-SMS", starter: "Suzuki", sPts: 7, bench: "Arrizabalaga", bPts: 0, verdict: "RIGHT" }
+    ];
 
     const HOF_CHAMPIONS = [
       { season: '2025/26', champion: 'Northern Rose FC', manager: 'Kyle Marshall', toiletBowl: 'SMG-SMS (Connor McCarthy)' },
@@ -247,71 +185,17 @@
       { manager: 'Matt Graham', team: '50 Shades of Graham', seasons: 7, titles: 0, toiletBowls: 0, regSeason1st: 0, top4: 5, bottom4: 2, bestReg: '2nd (x2)', worstReg: '6th', avgFinish: 3.6, status: 'Active', accolades: '2x Regular Season Runner-up · 5x Top 4 Playoff Qualifier' }
     ];
 
-    const GW15_WAIVERS = [
-      { team: '50 Shades of Graham', type: 'IN', player: 'Delap', gw15Pts: 11, note: 'Replaced Cash' },
-      { team: '50 Shades of Graham', type: 'IN', player: 'Lindelöf', gw15Pts: 0, note: 'Replaced Emersonn' },
-      { team: '50 Shades of Graham', type: 'OUT', player: 'Cash', gw15Pts: null, note: 'Waived' },
-      { team: '50 Shades of Graham', type: 'OUT', player: 'Emersonn', gw15Pts: null, note: 'Waived' },
-      { team: 'Deanamo Kiev', type: 'IN', player: 'Kluivert', gw15Pts: 5, note: 'Replaced Kamara' },
-      { team: 'Deanamo Kiev', type: 'OUT', player: 'Kamara', gw15Pts: null, note: 'Waived' },
-      { team: 'MakeDamnShaw', type: 'IN', player: 'Anderson', gw15Pts: 8, note: 'Replaced Madueke' },
-      { team: 'MakeDamnShaw', type: 'IN', player: 'Sels', gw15Pts: 1, note: 'Replaced Leno' },
-      { team: 'MakeDamnShaw', type: 'OUT', player: 'Leno', gw15Pts: null, note: 'Waived' },
-      { team: 'MakeDamnShaw', type: 'OUT', player: 'Madueke', gw15Pts: null, note: 'Waived' },
-      { team: 'Pasty Muncher', type: 'IN', player: 'Rúben', gw15Pts: 0, note: 'Replaced Khusanov' },
-      { team: 'Pasty Muncher', type: 'OUT', player: 'Khusanov', gw15Pts: null, note: 'Waived' },
-      { team: 'Real SociYaDad', type: 'IN', player: 'Zirkzee', gw15Pts: 1, note: 'Replaced Gyökeres' },
-      { team: 'Real SociYaDad', type: 'OUT', player: 'Gyökeres', gw15Pts: null, note: 'Waived' },
-      { team: 'SMG-SMS', type: 'IN', player: 'Emegha', gw15Pts: 1, note: 'Replaced Ngumoha' },
-      { team: 'SMG-SMS', type: 'IN', player: 'Mbaye', gw15Pts: 3, note: 'Replaced Thomas-Asante' },
-      { team: 'SMG-SMS', type: 'OUT', player: 'Ngumoha', gw15Pts: null, note: 'Waived' },
-      { team: 'SMG-SMS', type: 'OUT', player: 'Thomas-Asante', gw15Pts: null, note: 'Waived' },
-      { team: 'Smallchester United', type: 'IN', player: 'Van den Berg', gw15Pts: 8, note: 'Replaced Maatsen' },
-      { team: 'Smallchester United', type: 'IN', player: 'Murillo', gw15Pts: 0, note: 'Replaced Mykolenko' },
-      { team: 'Smallchester United', type: 'OUT', player: 'Maatsen', gw15Pts: null, note: 'Waived' },
-      { team: 'Smallchester United', type: 'OUT', player: 'Mykolenko', gw15Pts: null, note: 'Waived' }
-    ];
-
-    const POST_MOVE_TRACKERS = [
-      { player: 'Groß', team: 'Smallchester United', tag: 'Waiver (GW3)', pts: 77, sub: '75 starter pts' },
-      { player: 'Calvert-Lewin', team: '50 Shades of Graham', tag: 'Trade (GW11)', pts: 33, sub: 'Post-trade tally' },
-      { player: 'B.Fernandes', team: 'Northern Rose FC', tag: 'Trade (GW11)', pts: 26, sub: 'Post-trade tally' },
-      { player: 'Thiago', team: 'Northern Rose FC', tag: 'Trade (GW11)', pts: 11, sub: '+2 in GW15' },
-      { player: 'Gakpo', team: '50 Shades of Graham', tag: 'Trade (GW11)', pts: 3, sub: 'Broke 0-pt tie' },
-      { player: 'Saka', team: 'Northern Rose FC', tag: 'Trade (GW11)', pts: 0, sub: 'Sole 0-pt tracker' }
-    ];
-
-    const GK_GW15_CALLS = [
-      { team: '50 Shades of Graham', starter: 'Kelleher', sPts: 11, bench: 'Petrović', bPts: 1, verdict: 'RIGHT' },
-      { team: 'Pasty Muncher', starter: 'Horníček', sPts: 6, bench: 'Pickford', bPts: 2, verdict: 'RIGHT' },
-      { team: 'Real SociYaDad', starter: 'A.Becker', sPts: 6, bench: 'Roefs', bPts: 1, verdict: 'RIGHT' },
-      { team: 'SMG-SMS', starter: 'Suzuki', sPts: 6, bench: 'Arrizabalaga', bPts: 0, verdict: 'RIGHT' },
-      { team: 'Smallchester United', starter: 'Verbruggen', sPts: 2, bench: 'Kinsky', bPts: 0, verdict: 'RIGHT' },
-      { team: 'Deanamo Kiev', starter: 'Raya', sPts: 2, bench: 'Martinez', bPts: 2, verdict: 'TIE' },
-      { team: 'Northern Rose FC', starter: 'Donnarumma', sPts: 1, bench: 'Trafford', bPts: 11, verdict: 'WRONG' },
-      { team: 'MakeDamnShaw', starter: 'Sels', sPts: 1, bench: 'Tzolakis', bPts: 10, verdict: 'WRONG' }
-    ];
-
     const INTRO_TONES = {
-      banter: "Gameweek 15 is in the books, and somehow the fantasy gods still found fresh ways to humble the entire league. Let's look at who rose, who cratered, and who left points rotting on the bench.",
-      drama: "Fifteen weeks in and the title race is heating up at the exact moment half the league's lineups look like they were picked with a blindfold. Here's how GW15 shook out.",
-      dry: "Another gameweek wrapped, another batch of bold tactical decisions that aged like milk by Sunday evening. Let's break down all the action from GW15.",
-      snappy: "GW15 is done and dusted—big scores, broken streaks, and plenty of bench regret to go around. Let's get into it."
+      banter: "Gameweek 16 is in the books, 50 Shades dropped 76 to take over 1st, and Northern Rose's 8-game unbeaten streak just met Ben Blackadder.",
+      drama: "Sixteen weeks in and 50 Shades of Graham has seized both the H2H summit (33 pts) and the scoring crown (793 PF).",
+      dry: "GW16 results are logged: four fixtures completed, standings updated, and bench regret remains a league-wide constant.",
+      snappy: "GW16 wrapped—50 Shades 76, Rose streak snapped, Smallchester 58–29. Let's roll."
     };
 
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
     const state = {
-      activeTab: 'dashboard',
-      sortKey: 'rank',
-      sortDir: 'asc',
-      search: '',
+      activeTab: 'dashboard', sortKey: 'rank', sortDir: 'asc', search: '',
       enabledTeams: new Set(STANDINGS.map(s => s.team)),
-      selectedMatrixPair: { row: 'Pasty Muncher', col: 'Smallchester United' },
-      hofMode: 'career',
-      waiverFilter: 'ALL',
-      introTone: 'drama'
+      hofMode: 'career', introTone: 'drama'
     };
 
     function showToast(msg) {
@@ -322,752 +206,203 @@
       showToast._t = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
     }
 
-    // =========================================================================
-    // 3. VIEW RENDERERS
-    // =========================================================================
     function renderDashboard() {
       const filtered = STANDINGS
-        .filter(s => {
-          const q = state.search.trim().toLowerCase();
-          return !q || s.team.toLowerCase().includes(q) || s.manager.toLowerCase().includes(q);
-        })
+        .filter(s => !state.search.trim() || s.team.toLowerCase().includes(state.search.toLowerCase()) || s.manager.toLowerCase().includes(state.search.toLowerCase()))
         .sort((a, b) => {
           const dir = state.sortDir === 'asc' ? 1 : -1;
-          if (typeof a[state.sortKey] === 'string') return a[state.sortKey].localeCompare(b[state.sortKey]) * dir;
-          return (a[state.sortKey] - b[state.sortKey]) * dir;
+          return typeof a[state.sortKey] === 'string' ? a[state.sortKey].localeCompare(b[state.sortKey]) * dir : (a[state.sortKey] - b[state.sortKey]) * dir;
         });
-
       const view = document.getElementById('view-dashboard');
       view.innerHTML = `
-        <!-- KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-semibold uppercase tracking-wider opacity-70">Highest PF</p>
-            <p class="text-2xl font-extrabold mt-1 text-[#00d972] dark:text-[#00ff87]">718 pts</p>
-            <p class="text-xs opacity-75 mt-1">Northern Rose FC · 47.87 PPG</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-semibold uppercase tracking-wider opacity-70">Best H2H</p>
-            <p class="text-2xl font-extrabold mt-1">30 pts</p>
-            <p class="text-xs opacity-75 mt-1">50 Shades of Graham · 10-0-5</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-semibold uppercase tracking-wider opacity-70">Top MVP</p>
-            <p class="text-2xl font-extrabold mt-1">101 pts</p>
-            <p class="text-xs opacity-75 mt-1">Haaland · Pasty Muncher (Starters)</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs font-semibold uppercase tracking-wider opacity-70">GK Call Rate</p>
-            <p class="text-2xl font-extrabold mt-1">39.2%</p>
-            <p class="text-xs opacity-75 mt-1">47/120 right · 28 ties · 45 wrong</p>
-          </div>
+          <div class="glass-card rounded-2xl p-4"><p class="text-xs font-semibold uppercase opacity-70">Highest PF</p><p class="text-2xl font-extrabold mt-1 text-[#00d972] dark:text-[#00ff87]">793 pts</p><p class="text-xs opacity-75 mt-1">50 Shades of Graham · 49.56 PPG</p></div>
+          <div class="glass-card rounded-2xl p-4"><p class="text-xs font-semibold uppercase opacity-70">Best H2H</p><p class="text-2xl font-extrabold mt-1">33 pts</p><p class="text-xs opacity-75 mt-1">50 Shades of Graham · 11-0-5</p></div>
+          <div class="glass-card rounded-2xl p-4"><p class="text-xs font-semibold uppercase opacity-70">Top MVP</p><p class="text-2xl font-extrabold mt-1">114 pts</p><p class="text-xs opacity-75 mt-1">Haaland · Pasty Muncher (Starters)</p></div>
+          <div class="glass-card rounded-2xl p-4"><p class="text-xs font-semibold uppercase opacity-70">GW16 GK Calls</p><p class="text-2xl font-extrabold mt-1">7 / 8</p><p class="text-xs opacity-75 mt-1">Pasty Muncher only wrong call</p></div>
         </div>
-
-        <!-- Standings Table -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold">League Standings — After GW15</h2>
-              <p class="text-xs opacity-70">Top 4 qualify for Championship Playoffs · Seeds 5–8 enter Toilet Bowl</p>
-            </div>
-            <input
-              id="standings-search"
-              type="text"
-              value="${state.search}"
-              placeholder="Search team or manager..."
-              class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm bg-black/5 dark:bg-white/5 border border-purple-500/20 focus:outline-none focus:ring-2 focus:ring-purple-500"
-            />
+            <div><h2 class="text-lg font-bold">League Standings — After GW16</h2><p class="text-xs opacity-70">Top 4 qualify for Championship Playoffs · Seeds 5–8 enter Toilet Bowl</p></div>
+            <input id="standings-search" type="text" value="${state.search}" placeholder="Search team or manager..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm bg-black/5 dark:bg-white/5 border border-purple-500/20" />
           </div>
-
           <div class="overflow-x-auto scrollbar-thin">
             <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[780px]">
-              <thead>
-                <tr class="border-b border-purple-500/20 opacity-75">
-                  ${[
-                    ['rank', '#'], ['team', 'Team'], ['manager', 'Manager'], ['p', 'P'],
-                    ['w', 'W'], ['d', 'D'], ['l', 'L'], ['h2h', 'H2H Pts'],
-                    ['pf', 'PF'], ['pa', 'PA'], ['pd', 'PD'], ['ppg', 'PPG']
-                  ].map(([key, label]) => `
-                    <th class="py-2.5 px-2.5 font-bold cursor-pointer select-none hover:text-purple-400" data-sort="${key}">
-                      ${label} ${state.sortKey === key ? (state.sortDir === 'asc' ? '↑' : '↓') : ''}
-                    </th>
-                  `).join('')}
-                  <th class="py-2.5 px-2.5 font-bold">Form (L5)</th>
-                  <th class="py-2.5 px-2.5 font-bold">Zone</th>
-                </tr>
-              </thead>
+              <thead><tr class="border-b border-purple-500/20 opacity-75">
+                ${[['rank','#'],['team','Team'],['manager','Manager'],['p','P'],['w','W'],['d','D'],['l','L'],['h2h','H2H Pts'],['pf','PF'],['pa','PA'],['pd','PD'],['ppg','PPG']].map(([k,lbl]) => `<th class="py-2.5 px-2.5 font-bold cursor-pointer" data-sort="${k}">${lbl} ${state.sortKey===k?(state.sortDir==='asc'?'↑':'↓'):''}</th>`).join('')}
+                <th class="py-2.5 px-2.5 font-bold">Form (L5)</th><th class="py-2.5 px-2.5 font-bold">Zone</th>
+              </tr></thead>
               <tbody>
-                ${filtered.map(s => {
-                  const inChamp = s.rank <= 4;
-                  return `
-                    <tr class="border-b border-purple-500/10 hover:bg-purple-500/5 transition">
-                      <td class="py-2.5 px-2.5 font-bold">${s.rank}</td>
-                      <td class="py-2.5 px-2.5 font-semibold flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
-                        <span>${s.team}</span>
-                      </td>
-                      <td class="py-2.5 px-2.5 opacity-80">${s.manager}</td>
-                      <td class="py-2.5 px-2.5">${s.p}</td>
-                      <td class="py-2.5 px-2.5">${s.w}</td>
-                      <td class="py-2.5 px-2.5">${s.d}</td>
-                      <td class="py-2.5 px-2.5">${s.l}</td>
-                      <td class="py-2.5 px-2.5 font-extrabold text-purple-500 dark:text-purple-300">${s.h2h}</td>
-                      <td class="py-2.5 px-2.5">${s.pf}</td>
-                      <td class="py-2.5 px-2.5">${s.pa}</td>
-                      <td class="py-2.5 px-2.5 font-semibold ${s.pd >= 0 ? 'text-emerald-500' : 'text-rose-400'}">${s.pd > 0 ? '+' : ''}${s.pd}</td>
-                      <td class="py-2.5 px-2.5">${s.ppg.toFixed(2)}</td>
-                      <td class="py-2.5 px-2.5">
-                        <div class="flex gap-1">
-                          ${s.form.map(f => {
-                            const cls = f === 'W' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                              : f === 'D' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                              : 'bg-rose-500/20 text-rose-400 border-rose-500/40';
-                            return `<span class="w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center border ${cls}">${f}</span>`;
-                          }).join('')}
-                        </div>
-                      </td>
-                      <td class="py-2.5 px-2.5">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${inChamp ? 'bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87]' : 'bg-amber-500/15 text-amber-500 dark:text-amber-300'}">
-                          ${inChamp ? 'Championship' : 'Toilet Bowl'}
-                        </span>
-                      </td>
-                    </tr>
-                  `;
-                }).join('')}
+                ${filtered.map(s => `
+                  <tr class="border-b border-purple-500/10 hover:bg-purple-500/5">
+                    <td class="py-2.5 px-2.5 font-bold">${s.rank}</td>
+                    <td class="py-2.5 px-2.5 font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>${s.team}</td>
+                    <td class="py-2.5 px-2.5 opacity-80">${s.manager}</td>
+                    <td class="py-2.5 px-2.5">${s.p}</td><td class="py-2.5 px-2.5">${s.w}</td><td class="py-2.5 px-2.5">${s.d}</td><td class="py-2.5 px-2.5">${s.l}</td>
+                    <td class="py-2.5 px-2.5 font-extrabold text-purple-400">${s.h2h}</td>
+                    <td class="py-2.5 px-2.5">${s.pf}</td><td class="py-2.5 px-2.5">${s.pa}</td>
+                    <td class="py-2.5 px-2.5 font-semibold ${s.pd>=0?'text-emerald-400':'text-rose-400'}">${s.pd>0?'+':''}${s.pd}</td>
+                    <td class="py-2.5 px-2.5">${s.ppg.toFixed(2)}</td>
+                    <td class="py-2.5 px-2.5"><div class="flex gap-1">${s.form.map(f => `<span class="w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center border ${f==='W'?'bg-emerald-500/20 text-emerald-400 border-emerald-500/40':f==='D'?'bg-amber-500/20 text-amber-300 border-amber-500/40':'bg-rose-500/20 text-rose-400 border-rose-500/40'}">${f}</span>`).join('')}</div></td>
+                    <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.rank<=4?'bg-[#00ff87]/15 text-[#00ff87]':'bg-amber-500/15 text-amber-300'}">${s.rank<=4?'Championship':'Toilet Bowl'}</span></td>
+                  </tr>`).join('')}
               </tbody>
             </table>
           </div>
         </div>
-
-        <!-- Weekly Points For SVG Chart -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold">Weekly Points For (GW1–GW15)</h2>
-              <p class="text-xs opacity-70">Toggle teams below to compare scoring trajectories</p>
-            </div>
+            <div><h2 class="text-lg font-bold">Weekly Points For (GW1–GW16)</h2><p class="text-xs opacity-70">Toggle teams to compare scoring trajectories</p></div>
             <div class="flex gap-2">
               <button id="chart-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-600/20 border border-purple-500/40 cursor-pointer">All</button>
               <button id="chart-top4" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-600/10 border border-purple-500/20 cursor-pointer">Top 4</button>
             </div>
           </div>
-
           <div class="flex flex-wrap gap-1.5">
-            ${STANDINGS.map(s => {
-              const active = state.enabledTeams.has(s.team);
-              return `
-                <button
-                  data-team-toggle="${s.team}"
-                  class="px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${active ? 'opacity-100' : 'opacity-40'}"
-                  style="border-color:${s.color}; background:${active ? s.color + '22' : 'transparent'}"
-                >
-                  <span class="w-2 h-2 rounded-full" style="background:${s.color}"></span>
-                  ${s.team}
-                </button>
-              `;
-            }).join('')}
+            ${STANDINGS.map(s => `<button data-team-toggle="${s.team}" class="px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer flex items-center gap-1.5 ${state.enabledTeams.has(s.team)?'opacity-100':'opacity-40'}" style="border-color:${s.color};background:${state.enabledTeams.has(s.team)?s.color+'22':'transparent'}"><span class="w-2 h-2 rounded-full" style="background:${s.color}"></span>${s.team}</button>`).join('')}
           </div>
-
-          <div class="w-full overflow-x-auto">
-            ${renderWeeklyChartSVG()}
-          </div>
+          <div class="w-full overflow-x-auto">${renderWeeklyChartSVG()}</div>
         </div>
-
-        <!-- GW15 Match Results Cards -->
         <div class="space-y-3">
-          <h2 class="text-lg font-bold">Gameweek 15 Match Results</h2>
+          <h2 class="text-lg font-bold">Gameweek 16 Match Results</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${GW15_MATCHES.map(m => {
+            ${GW16_MATCHES.map(m => {
               const aWin = m.ptsA > m.ptsB;
-              return `
-                <div class="glass-card rounded-2xl p-4 space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="${aWin ? 'font-extrabold' : 'opacity-75'}">
-                      <p class="text-sm sm:text-base">${m.teamA} ${aWin ? '🏆' : ''}</p>
-                      <p class="text-xs opacity-65">${m.managerA}</p>
-                    </div>
-                    <div class="px-3 py-1 rounded-xl bg-plum-900 text-[#00ff87] font-black text-base sm:text-lg tabular-nums">
-                      ${m.ptsA} – ${m.ptsB}
-                    </div>
-                    <div class="text-right ${!aWin ? 'font-extrabold' : 'opacity-75'}">
-                      <p class="text-sm sm:text-base">${!aWin ? '🏆 ' : ''}${m.teamB}</p>
-                      <p class="text-xs opacity-65">${m.managerB}</p>
-                    </div>
-                  </div>
-                  <p class="text-xs opacity-75 border-t border-purple-500/15 pt-2">${m.note}</p>
-                </div>
-              `;
+              return `<div class="glass-card rounded-2xl p-4 space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="${aWin?'font-extrabold':'opacity-75'}"><p class="text-sm sm:text-base">${m.teamA} ${aWin?'🏆':''}</p><p class="text-xs opacity-65">${m.managerA}</p></div><div class="px-3 py-1 rounded-xl bg-plum-900 text-[#00ff87] font-black text-base sm:text-lg tabular-nums">${m.ptsA} – ${m.ptsB}</div><div class="text-right ${!aWin?'font-extrabold':'opacity-75'}"><p class="text-sm sm:text-base">${!aWin?'🏆 ':''}${m.teamB}</p><p class="text-xs opacity-65">${m.managerB}</p></div></div><p class="text-xs opacity-75 border-t border-purple-500/15 pt-2">${m.note}</p></div>`;
             }).join('')}
           </div>
         </div>
       `;
-
-      document.getElementById('standings-search').addEventListener('input', e => {
-        state.search = e.target.value;
+      document.getElementById('standings-search').addEventListener('input', e => { state.search = e.target.value; renderDashboard(); });
+      view.querySelectorAll('[data-sort]').forEach(th => th.addEventListener('click', () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = k; state.sortDir = k === 'rank' ? 'asc' : 'desc'; }
         renderDashboard();
-      });
-
-      view.querySelectorAll('[data-sort]').forEach(th => {
-        th.addEventListener('click', () => {
-          const key = th.dataset.sort;
-          if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-          else { state.sortKey = key; state.sortDir = key === 'rank' ? 'asc' : 'desc'; }
-          renderDashboard();
-        });
-      });
-
-      view.querySelectorAll('[data-team-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const t = btn.dataset.teamToggle;
-          if (state.enabledTeams.has(t)) state.enabledTeams.delete(t);
-          else state.enabledTeams.add(t);
-          renderDashboard();
-        });
-      });
-
-      document.getElementById('chart-all').addEventListener('click', () => {
-        state.enabledTeams = new Set(STANDINGS.map(s => s.team));
+      }));
+      view.querySelectorAll('[data-team-toggle]').forEach(btn => btn.addEventListener('click', () => {
+        const t = btn.dataset.teamToggle;
+        state.enabledTeams.has(t) ? state.enabledTeams.delete(t) : state.enabledTeams.add(t);
         renderDashboard();
-      });
-      document.getElementById('chart-top4').addEventListener('click', () => {
-        state.enabledTeams = new Set(STANDINGS.slice(0, 4).map(s => s.team));
-        renderDashboard();
-      });
+      }));
+      document.getElementById('chart-all').addEventListener('click', () => { state.enabledTeams = new Set(STANDINGS.map(s => s.team)); renderDashboard(); });
+      document.getElementById('chart-top4').addEventListener('click', () => { state.enabledTeams = new Set(STANDINGS.slice(0,4).map(s => s.team)); renderDashboard(); });
     }
 
     function renderWeeklyChartSVG() {
       const w = 880, h = 290, padL = 42, padR = 20, padT = 18, padB = 34;
-      const plotW = w - padL - padR, plotH = h - padT - padB;
-      const minY = 15, maxY = 82;
-      const xFor = i => padL + (i / 14) * plotW;
+      const plotW = w - padL - padR, plotH = h - padT - padB, minY = 15, maxY = 82;
+      const xFor = i => padL + (i / 15) * plotW;
       const yFor = v => padT + (1 - (v - minY) / (maxY - minY)) * plotH;
-
-      const gridTicks = [20, 35, 50, 65, 80];
-      const gridLines = gridTicks.map(t => `
-        <line x1="${padL}" y1="${yFor(t)}" x2="${w - padR}" y2="${yFor(t)}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" />
-        <text x="${padL - 8}" y="${yFor(t) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.65">${t}</text>
-      `).join('');
-
-      const xLabels = Array.from({ length: 15 }, (_, i) => `
-        <text x="${xFor(i)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">GW${i + 1}</text>
-      `).join('');
-
+      const grid = [20,35,50,65,80].map(t => `<line x1="${padL}" y1="${yFor(t)}" x2="${w-padR}" y2="${yFor(t)}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4" /><text x="${padL-8}" y="${yFor(t)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.65">${t}</text>`).join('');
+      const xLabels = Array.from({length:16}, (_,i) => `<text x="${xFor(i)}" y="${h-10}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">GW${i+1}</text>`).join('');
       const lines = STANDINGS.filter(s => state.enabledTeams.has(s.team)).map(s => {
         const pts = WEEKLY_PF[s.team];
-        const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xFor(i).toFixed(1)} ${yFor(v).toFixed(1)}`).join(' ');
-        const lastX = xFor(14).toFixed(1), lastY = yFor(pts[14]).toFixed(1);
-        return `
-          <path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${lastX}" cy="${lastY}" r="4" fill="${s.color}" />
-        `;
+        const d = pts.map((v,i) => `${i===0?'M':'L'} ${xFor(i).toFixed(1)} ${yFor(v).toFixed(1)}`).join(' ');
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="${xFor(15).toFixed(1)}" cy="${yFor(pts[15]).toFixed(1)}" r="4" fill="${s.color}" />`;
       }).join('');
-
-      return `
-        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto min-w-[640px]">
-          ${gridLines}
-          ${xLabels}
-          ${lines}
-        </svg>
-      `;
+      return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto min-w-[640px]">${grid}${xLabels}${lines}</svg>`;
     }
 
     function renderPlayoffs() {
-      const ordered = [...STANDINGS].sort((a, b) => a.rank - b.rank);
-      const champSeeds = ordered.slice(0, 4);
-      const toiletSeeds = ordered.slice(4, 8);
-
-      const champSF1 = [champSeeds[0], champSeeds[3]];
-      const champSF2 = [champSeeds[1], champSeeds[2]];
-      const toiletSF1 = [toiletSeeds[0], toiletSeeds[3]];
-      const toiletSF2 = [toiletSeeds[1], toiletSeeds[2]];
-
+      const ordered = [...STANDINGS].sort((a,b) => a.rank - b.rank);
       const view = document.getElementById('view-playoffs');
+      const matchCard = (lbl, a, b) => `<div class="rounded-xl border border-purple-500/20 p-3.5 space-y-2.5 bg-black/5 dark:bg-white/5"><p class="text-[11px] uppercase tracking-wider font-bold opacity-65">${lbl}</p><div class="flex items-center justify-between text-sm font-semibold"><span>#${a.rank} ${a.team} (${a.manager})</span><span class="tabular-nums">${a.h2h} pts · ${a.pf} PF</span></div><div class="flex items-center justify-between text-sm font-semibold"><span>#${b.rank} ${b.team} (${b.manager})</span><span class="tabular-nums">${b.h2h} pts · ${b.pf} PF</span></div></div>`;
       view.innerHTML = `
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl font-bold">Live Playoff &amp; Toilet Bowl Picture</h2>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87] border border-[#00ff87]/40">
-              Current Standings · GW15
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm opacity-75">
-            As the league stands after Gameweek 15. Semi-Finals &amp; Finals run as <strong>GW36–37 two-leg aggregates</strong>, with <strong>GW38 single-leg</strong> deciders/placement ties.
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-xl font-bold">Live Playoff & Toilet Bowl Picture</h2><span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/40">Current Standings · GW16</span></div>
+          <p class="text-xs sm:text-sm opacity-75">Live bracket projection after GW16 (no hypothetical sliders).</p>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base text-[#00b862] dark:text-[#00ff87]">🏆 Championship Semi-Finals</h3>
-              <span class="text-xs opacity-70">Current Top 4</span>
-            </div>
-            ${renderBracketMatch('SF1 · Seed 1 vs Seed 4', champSF1[0], champSF1[1])}
-            ${renderBracketMatch('SF2 · Seed 2 vs Seed 3', champSF2[0], champSF2[1])}
-          </div>
-
-          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base text-amber-500 dark:text-amber-300">🚽 Toilet Bowl Semi-Finals</h3>
-              <span class="text-xs opacity-70">Current Seeds 5–8</span>
-            </div>
-            ${renderBracketMatch('TB-SF1 · Seed 5 vs Seed 8', toiletSF1[0], toiletSF1[1])}
-            ${renderBracketMatch('TB-SF2 · Seed 6 vs Seed 7', toiletSF2[0], toiletSF2[1])}
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <h3 class="font-bold text-base">Current Seedings Snapshot</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${ordered.map(s => {
-              const inChamp = s.rank <= 4;
-              return `
-                <div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-black uppercase tracking-wider ${inChamp ? 'text-[#00b862] dark:text-[#00ff87]' : 'text-amber-500 dark:text-amber-300'}">
-                      Seed ${s.rank} · ${inChamp ? 'Playoffs' : 'Toilet Bowl'}
-                    </span>
-                    <span class="text-xs font-bold tabular-nums">${s.h2h} pts</span>
-                  </div>
-                  <p class="font-extrabold text-sm">${s.team}</p>
-                  <p class="text-xs opacity-70">${s.manager} · ${s.w}-${s.d}-${s.l} · ${s.pf} PF</p>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderBracketMatch(label, a, b) {
-      return `
-        <div class="rounded-xl border border-purple-500/20 p-3.5 space-y-2.5 bg-black/5 dark:bg-white/5">
-          <p class="text-[11px] uppercase tracking-wider font-bold opacity-65">${label}</p>
-          <div class="flex items-center justify-between text-sm font-semibold gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-black opacity-60">#${a.rank}</span>
-              <span class="truncate">${a.team}</span>
-              <span class="text-xs opacity-65 hidden sm:inline">(${a.manager})</span>
-            </div>
-            <span class="tabular-nums opacity-85 shrink-0">${a.h2h} pts · ${a.pf} PF</span>
-          </div>
-          <div class="flex items-center justify-between text-sm font-semibold gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-black opacity-60">#${b.rank}</span>
-              <span class="truncate">${b.team}</span>
-              <span class="text-xs opacity-65 hidden sm:inline">(${b.manager})</span>
-            </div>
-            <span class="tabular-nums opacity-85 shrink-0">${b.h2h} pts · ${b.pf} PF</span>
-          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4"><h3 class="font-bold text-base text-[#00ff87]">🏆 Championship Semi-Finals</h3>${matchCard('SF1 · Seed 1 vs Seed 4', ordered[0], ordered[3])}${matchCard('SF2 · Seed 2 vs Seed 3', ordered[1], ordered[2])}</div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4"><h3 class="font-bold text-base text-amber-300">🚽 Toilet Bowl Semi-Finals</h3>${matchCard('TB-SF1 · Seed 5 vs Seed 8', ordered[4], ordered[7])}${matchCard('TB-SF2 · Seed 6 vs Seed 7', ordered[5], ordered[6])}</div>
         </div>
       `;
     }
 
     function renderAchievements() {
-      const { row, col } = state.selectedMatrixPair;
-      const record = row === col ? '—' : H2H_MATRIX[row][col];
-      const bunnies = Object.entries(H2H_MATRIX[row]).filter(([, r]) => r.startsWith('2-') || r.startsWith('3-')).map(([t, r]) => `${t} (${r})`);
-      const bogeys = Object.entries(H2H_MATRIX[row]).filter(([, r]) => r.endsWith('-2') || r.endsWith('-3')).map(([t, r]) => `${t} (${r})`);
-
       const view = document.getElementById('view-achievements');
       view.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${ACHIEVEMENTS.map(a => `
-            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-2 relative">
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-2xl">${a.icon}</span>
-                ${a.changedGW15 ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87] border border-[#00ff87]/35">Changed in GW15</span>' : ''}
-              </div>
-              <div>
-                <p class="text-xs font-semibold opacity-70">${a.title}</p>
-                <p class="text-base font-extrabold mt-0.5">${a.leader}</p>
-                <p class="text-sm font-bold text-purple-500 dark:text-purple-300">${a.value}</p>
-              </div>
-              <p class="text-xs opacity-70">${a.detail}</p>
-            </div>
-          `).join('')}
+          ${ACHIEVEMENTS.map(a => `<div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><span class="text-2xl">${a.icon}</span>${a.changedGW16?'<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/35">Updated GW16</span>':''}</div><div><p class="text-xs opacity-70">${a.title}</p><p class="text-base font-extrabold mt-0.5">${a.leader}</p><p class="text-sm font-bold text-purple-300">${a.value}</p></div><p class="text-xs opacity-70">${a.detail}</p></div>`).join('')}
         </div>
-
-        <!-- H2H Matrix -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div>
-            <h2 class="text-lg font-bold">Interactive H2H Matchup Matrix</h2>
-            <p class="text-xs opacity-70">Click any cell to inspect rivalries, bunnies, and bogeys</p>
-          </div>
-          <div class="overflow-x-auto scrollbar-thin">
-            <table class="w-full text-xs border-collapse min-w-[740px]">
-              <thead>
-                <tr>
-                  <th class="p-2 text-left">Team</th>
-                  ${STANDINGS.map(s => `<th class="p-2 text-center font-bold">${s.team.split(' ')[0]}</th>`).join('')}
-                </tr>
-              </thead>
-              <tbody>
-                ${STANDINGS.map(r => `
-                  <tr class="border-t border-purple-500/15">
-                    <td class="p-2 font-bold whitespace-nowrap">${r.team}</td>
-                    ${STANDINGS.map(c => {
-                      if (r.team === c.team) return `<td class="p-2 text-center opacity-30">•</td>`;
-                      const val = H2H_MATRIX[r.team][c.team];
-                      const selected = row === r.team && col === c.team;
-                      return `
-                        <td class="p-1 text-center">
-                          <button data-m-row="${r.team}" data-m-col="${c.team}" class="w-full py-1.5 rounded-lg font-semibold cursor-pointer transition ${selected ? 'bg-purple-600 text-white' : 'hover:bg-purple-500/15'}">
-                            ${val}
-                          </button>
-                        </td>
-                      `;
-                    }).join('')}
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-          <div class="rounded-xl p-3.5 bg-black/5 dark:bg-white/5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <strong>${row}</strong> vs <strong>${col}</strong>: <span class="font-bold text-purple-500 dark:text-purple-300">${record}</span>
-            </div>
-            <div class="opacity-80">🐰 Bunnies: ${bunnies.length ? bunnies.join(', ') : 'None yet'}</div>
-            <div class="opacity-80">bogeys: ${bogeys.length ? bogeys.join(', ') : 'None yet'}</div>
-          </div>
-        </div>
-
-        <!-- Team MVPs -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <h2 class="text-lg font-bold">Team MVPs (Starter Points GW1–15)</h2>
+          <h2 class="text-lg font-bold">Team MVPs (Starter Points GW1–16)</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${TEAM_MVPS.map(m => `
-              <div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15">
-                <p class="text-xs opacity-70">${m.team}</p>
-                <p class="text-base font-extrabold mt-0.5">${m.player}</p>
-                <p class="text-xs font-bold text-[#00b862] dark:text-[#00ff87] mt-1">${m.pts} starter pts</p>
-              </div>
-            `).join('')}
+            ${TEAM_MVPS.map(m => `<div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15"><p class="text-xs opacity-70">${m.team}</p><p class="text-base font-extrabold mt-0.5">${m.player}</p><p class="text-xs font-bold text-[#00ff87] mt-1">${m.pts} starter pts</p></div>`).join('')}
           </div>
         </div>
       `;
-
-      view.querySelectorAll('[data-m-row]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedMatrixPair = { row: btn.dataset.mRow, col: btn.dataset.mCol };
-          renderAchievements();
-        });
-      });
     }
 
     function renderHallOfFame() {
       const view = document.getElementById('view-halloffame');
       view.innerHTML = `
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold">Hall of Fame</h2>
-            <p class="text-xs sm:text-sm opacity-75">Synced to Manager Career Summary &amp; Season Champions (2019/20–2025/26)</p>
-          </div>
-          <div class="flex gap-1.5 flex-wrap">
-            ${[
-              ['career', 'Manager Career Summary'],
-              ['champions', 'Season Champions'],
-              ['sync', 'Live 2026/27 Sync']
-            ].map(([mode, label]) => `
-              <button data-hof="${mode}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${state.hofMode === mode ? 'bg-purple-600 text-white border-purple-500' : 'border-purple-500/25'}">
-                ${label}
-              </button>
-            `).join('')}
+          <div><h2 class="text-xl font-bold">Hall of Fame</h2><p class="text-xs sm:text-sm opacity-75">Verified Career Records & Season Champions (2019/20–2025/26)</p></div>
+          <div class="flex gap-1.5">
+            <button data-hof="career" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${state.hofMode==='career'?'bg-purple-600 text-white border-purple-500':'border-purple-500/25'}">Manager Career Summary</button>
+            <button data-hof="champions" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${state.hofMode==='champions'?'bg-purple-600 text-white border-purple-500':'border-purple-500/25'}">Season Champions</button>
           </div>
         </div>
-
         ${state.hofMode === 'career' ? `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto scrollbar-thin">
-            <table class="w-full text-xs sm:text-sm border-collapse min-w-[920px]">
-              <thead>
-                <tr class="border-b border-purple-500/20 opacity-75 text-left">
-                  <th class="py-2 px-3">Manager</th>
-                  <th class="py-2 px-3">Seasons</th>
-                  <th class="py-2 px-3">Playoff Titles</th>
-                  <th class="py-2 px-3">Toilet Bowls</th>
-                  <th class="py-2 px-3">Reg Season 1st</th>
-                  <th class="py-2 px-3">Top 4</th>
-                  <th class="py-2 px-3">Bottom 4</th>
-                  <th class="py-2 px-3">Best Reg</th>
-                  <th class="py-2 px-3">Worst Reg</th>
-                  <th class="py-2 px-3">Avg Finish</th>
-                  <th class="py-2 px-3">Career Accolades &amp; Milestones</th>
-                  <th class="py-2 px-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${CAREER_RECORDS.map(r => `
-                  <tr class="border-b border-purple-500/10">
-                    <td class="py-2.5 px-3 font-bold whitespace-nowrap">${r.manager}</td>
-                    <td class="py-2.5 px-3">${r.seasons}</td>
-                    <td class="py-2.5 px-3 font-extrabold text-[#00b862] dark:text-[#00ff87]">${r.titles}</td>
-                    <td class="py-2.5 px-3">${r.toiletBowls}</td>
-                    <td class="py-2.5 px-3">${r.regSeason1st}</td>
-                    <td class="py-2.5 px-3">${r.top4}</td>
-                    <td class="py-2.5 px-3">${r.bottom4}</td>
-                    <td class="py-2.5 px-3">${r.bestReg}</td>
-                    <td class="py-2.5 px-3">${r.worstReg}</td>
-                    <td class="py-2.5 px-3">${r.avgFinish.toFixed(1)}</td>
-                    <td class="py-2.5 px-3 text-xs opacity-85">${r.accolades}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap text-xs opacity-75">${r.status} · ${r.team}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        ` : state.hofMode === 'champions' ? `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${HOF_CHAMPIONS.map(c => `
-              <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                <div>
-                  <p class="text-xs font-bold uppercase tracking-wider opacity-65">${c.season}</p>
-                  <p class="text-lg font-extrabold mt-0.5">🏆 ${c.champion}</p>
-                  <p class="text-xs opacity-75">${c.manager}</p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[11px] opacity-65">Toilet Bowl Winner</p>
-                  <p class="text-sm font-semibold text-amber-500 dark:text-amber-300">${c.toiletBowl}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto"><table class="w-full text-xs sm:text-sm border-collapse min-w-[860px]"><thead><tr class="border-b border-purple-500/20 opacity-75 text-left"><th class="py-2 px-3">Manager</th><th class="py-2 px-3">Seasons</th><th class="py-2 px-3">Titles</th><th class="py-2 px-3">Toilet Bowls</th><th class="py-2 px-3">Reg 1st</th><th class="py-2 px-3">Top 4</th><th class="py-2 px-3">Avg Finish</th><th class="py-2 px-3">Accolades</th></tr></thead><tbody>${CAREER_RECORDS.map(r => `<tr class="border-b border-purple-500/10"><td class="py-2.5 px-3 font-bold">${r.manager}</td><td class="py-2.5 px-3">${r.seasons}</td><td class="py-2.5 px-3 font-extrabold text-[#00ff87]">${r.titles}</td><td class="py-2.5 px-3">${r.toiletBowls}</td><td class="py-2.5 px-3">${r.regSeason1st}</td><td class="py-2.5 px-3">${r.top4}</td><td class="py-2.5 px-3">${r.avgFinish.toFixed(1)}</td><td class="py-2.5 px-3 text-xs opacity-85">${r.accolades}</td></tr>`).join('')}</tbody></table></div>
         ` : `
-          <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
-              <thead>
-                <tr class="border-b border-purple-500/20 opacity-75 text-left">
-                  <th class="py-2 px-3">Award</th>
-                  <th class="py-2 px-3">Achievements Live</th>
-                  <th class="py-2 px-3">Hall of Fame Col N (Synced)</th>
-                  <th class="py-2 px-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${ACHIEVEMENTS.map(a => `
-                  <tr class="border-b border-purple-500/10">
-                    <td class="py-2.5 px-3 font-semibold">${a.icon} ${a.title}</td>
-                    <td class="py-2.5 px-3">${a.leader} (${a.value})</td>
-                    <td class="py-2.5 px-3 font-mono text-xs">${a.leader} (${a.value})</td>
-                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#00ff87]/15 text-[#00b862] dark:text-[#00ff87]">Synced</span></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${HOF_CHAMPIONS.map(c => `<div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3"><div><p class="text-xs font-bold opacity-65">${c.season}</p><p class="text-lg font-extrabold">🏆 ${c.champion}</p><p class="text-xs opacity-75">${c.manager}</p></div><div class="text-right"><p class="text-[11px] opacity-65">Toilet Bowl</p><p class="text-sm font-semibold text-amber-300">${c.toiletBowl}</p></div></div>`).join('')}</div>
         `}
       `;
-
-      view.querySelectorAll('[data-hof]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.hofMode = btn.dataset.hof;
-          renderHallOfFame();
-        });
-      });
+      view.querySelectorAll('[data-hof]').forEach(btn => btn.addEventListener('click', () => { state.hofMode = btn.dataset.hof; renderHallOfFame(); }));
     }
 
     function renderTransactions() {
-      const moves = GW15_WAIVERS.filter(m => state.waiverFilter === 'ALL' || m.type === state.waiverFilter);
       const view = document.getElementById('view-transactions');
       view.innerHTML = `
-        <!-- Active Post-Move Trackers -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <h2 class="text-lg font-bold">Active Post-Move Trackers (Through GW15)</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${POST_MOVE_TRACKERS.map(t => `
-              <div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15 flex items-center justify-between">
-                <div>
-                  <p class="font-extrabold text-sm">${t.player}</p>
-                  <p class="text-xs opacity-70">${t.team} · ${t.tag}</p>
-                  <p class="text-[11px] opacity-60 mt-0.5">${t.sub}</p>
-                </div>
-                <span class="text-xl font-black text-purple-500 dark:text-purple-300 tabular-nums">${t.pts}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- GW15 Waivers -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold">GW15 Waiver Moves (11 In · 11 Out)</h2>
-              <p class="text-xs opacity-70">No direct manager-to-manager trades logged in GW15</p>
-            </div>
-            <div class="flex gap-1.5">
-              ${['ALL', 'IN', 'OUT'].map(f => `
-                <button data-wf="${f}" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${state.waiverFilter === f ? 'bg-purple-600 text-white border-purple-500' : 'border-purple-500/25'}">${f}</button>
-              `).join('')}
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            ${moves.map(m => `
-              <div class="px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-between text-xs sm:text-sm">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-black ${m.type === 'IN' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${m.type}</span>
-                  <div>
-                    <span class="font-bold">${m.player}</span>
-                    <span class="opacity-70">· ${m.team}</span>
-                    <p class="text-[11px] opacity-60">${m.note}</p>
-                  </div>
-                </div>
-                ${m.gw15Pts !== null ? `<span class="font-bold tabular-nums">${m.gw15Pts} pts</span>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- GK Watch -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold">Goalkeeper Starter vs Bench Watch</h2>
-              <p class="text-xs opacity-70">Season total: 47/120 right (39.2%) · 28 ties · 45 wrong</p>
-            </div>
-          </div>
+          <div><h2 class="text-lg font-bold">GW16 Goalkeeper Starter vs Bench Watch</h2><p class="text-xs opacity-70">7 of 8 managers made the right GK call in GW16</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${GK_GW15_CALLS.map(g => {
-              const badge = g.verdict === 'RIGHT' ? 'bg-emerald-500/20 text-emerald-400'
-                : g.verdict === 'TIE' ? 'bg-amber-500/20 text-amber-300'
-                : 'bg-rose-500/20 text-rose-400';
-              return `
-                <div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15 space-y-1.5">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="text-xs font-bold truncate">${g.team}</span>
-                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${badge}">${g.verdict}</span>
-                  </div>
-                  <p class="text-xs">Starter: <strong>${g.starter}</strong> (${g.sPts})</p>
-                  <p class="text-xs opacity-75">Bench: <strong>${g.bench}</strong> (${g.bPts})</p>
-                </div>
-              `;
-            }).join('')}
+            ${GK_GW16_CALLS.map(g => `<div class="p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-purple-500/15 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-bold truncate">${g.team}</span><span class="text-[10px] font-black px-2 py-0.5 rounded-full ${g.verdict==='RIGHT'?'bg-emerald-500/20 text-emerald-400':'bg-rose-500/20 text-rose-400'}">${g.verdict}</span></div><p class="text-xs">Starter: <strong>${g.starter}</strong> (${g.sPts})</p><p class="text-xs opacity-75">Bench: <strong>${g.bench}</strong> (${g.bPts})</p></div>`).join('')}
           </div>
         </div>
       `;
-
-      view.querySelectorAll('[data-wf]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.waiverFilter = btn.dataset.wf;
-          renderTransactions();
-        });
-      });
-    }
-
-    function buildRoundupText() {
-      const lines = STANDINGS.map(s => `${s.rank}. ${s.team} (${s.w}-${s.d}-${s.l} | ${s.h2h} pts | ${s.pf} PF | ${s.pd >= 0 ? '+' : ''}${s.pd})`).join('\n');
-      return [
-        '🏆 CRESPBOWL — GAMEWEEK 15 ROUNDUP 🏆',
-        '',
-        INTRO_TONES[state.introTone],
-        '',
-        '⚽ RESULTS',
-        ...GW15_MATCHES.map(m => `• ${m.teamA} ${m.ptsA}–${m.ptsB} ${m.teamB}`),
-        '',
-        '📊 STANDINGS',
-        lines,
-        '',
-        '🌟 HIGHLIGHTS: Rose 718 PF (8-game unbeaten) · Real SociYaDad 709 PA · Haaland 101 starter pts · Groß 77 waiver pts · Saka sole 0-pt trade tracker.'
-      ].join('\n');
     }
 
     function renderExport() {
+      const lines = STANDINGS.map(s => `${s.rank}. ${s.team} (${s.w}-${s.d}-${s.l} | ${s.h2h} pts | ${s.pf} PF | ${s.pd>=0?'+':''}${s.pd})`).join('\n');
+      const txt = ['🏆 CRESPBOWL — GAMEWEEK 16 ROUNDUP 🏆', '', INTRO_TONES[state.introTone], '', '⚽ RESULTS', ...GW16_MATCHES.map(m => `• ${m.teamA} ${m.ptsA}–${m.ptsB} ${m.teamB}`), '', '📊 STANDINGS', lines].join('\n');
       const view = document.getElementById('view-export');
       view.innerHTML = `
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-xl font-bold">League Chat Roundup Generator</h2>
-              <p class="text-xs opacity-70">Pick an intro tone and copy directly into your group chat</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${Object.keys(INTRO_TONES).map(tone => `
-                <button data-tone="${tone}" class="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer border ${state.introTone === tone ? 'bg-purple-600 text-white border-purple-500' : 'border-purple-500/25'}">${tone}</button>
-              `).join('')}
-            </div>
+            <h2 class="text-xl font-bold">League Chat Roundup Generator</h2>
+            <div class="flex gap-1.5">${Object.keys(INTRO_TONES).map(t => `<button data-tone="${t}" class="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer border ${state.introTone===t?'bg-purple-600 text-white border-purple-500':'border-purple-500/25'}">${t}</button>`).join('')}</div>
           </div>
-          <textarea id="roundup-box" rows="15" class="w-full rounded-xl p-3.5 text-xs sm:text-sm font-mono bg-black/5 dark:bg-white/5 border border-purple-500/20 focus:outline-none">${buildRoundupText()}</textarea>
-          <div class="flex flex-wrap gap-3">
-            <button id="copy-roundup" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#00ff87] text-plum-950 hover:brightness-95 transition cursor-pointer">Copy League Chat Roundup</button>
-            <button id="download-json" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-600/20 border border-purple-500/40 hover:bg-purple-600/30 transition cursor-pointer">Download GW15 JSON</button>
-            <button id="download-csv" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-600/20 border border-purple-500/40 hover:bg-purple-600/30 transition cursor-pointer">Download GW15 CSV</button>
-          </div>
+          <textarea id="roundup-box" rows="15" class="w-full rounded-xl p-3.5 text-xs sm:text-sm font-mono bg-black/5 dark:bg-white/5 border border-purple-500/20">${txt}</textarea>
+          <button id="copy-roundup" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#00ff87] text-plum-950 cursor-pointer">Copy League Chat Roundup</button>
         </div>
       `;
-
-      view.querySelectorAll('[data-tone]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.introTone = btn.dataset.tone;
-          renderExport();
-        });
-      });
-
+      view.querySelectorAll('[data-tone]').forEach(btn => btn.addEventListener('click', () => { state.introTone = btn.dataset.tone; renderExport(); }));
       document.getElementById('copy-roundup').addEventListener('click', async () => {
-        const text = document.getElementById('roundup-box').value;
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast('League Chat Roundup copied!');
-        } catch {
-          showToast('Select and copy from the box above.');
-        }
-      });
-
-      document.getElementById('download-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ gameweek: 15, standings: STANDINGS, matches: GW15_MATCHES, achievements: ACHIEVEMENTS }, null, 2)], { type: 'application/json' });
-        triggerDownload(blob, 'crespbowl-gw15.json');
-        showToast('Exported crespbowl-gw15.json');
-      });
-
-      document.getElementById('download-csv').addEventListener('click', () => {
-        const header = 'Rank,Team,Manager,P,W,D,L,H2H_Pts,PF,PA,PD,PPG';
-        const rows = STANDINGS.map(s => `${s.rank},"${s.team}","${s.manager}",${s.p},${s.w},${s.d},${s.l},${s.h2h},${s.pf},${s.pa},${s.pd},${s.ppg}`);
-        const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv' });
-        triggerDownload(blob, 'crespbowl-gw15-standings.csv');
-        showToast('Exported crespbowl-gw15-standings.csv');
+        try { await navigator.clipboard.writeText(document.getElementById('roundup-box').value); showToast('Copied!'); } catch { showToast('Copy from box.'); }
       });
     }
 
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    // =========================================================================
-    // 4. NAVIGATION & THEME INITIALIZATION
-    // =========================================================================
     function setActiveTab(tab) {
       state.activeTab = tab;
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.className = `nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
-          active ? 'bg-[#00ff87] text-plum-950 shadow' : 'bg-white/10 text-white hover:bg-white/20'
-        }`;
+        btn.className = `nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${active?'bg-[#00ff87] text-plum-950 shadow':'bg-white/10 text-white hover:bg-white/20'}`;
       });
       document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
-      const activeView = document.getElementById(`view-${tab}`);
-      activeView.classList.remove('hidden');
-
-      if (tab === 'dashboard') renderDashboard();
-      if (tab === 'playoffs') renderPlayoffs();
-      if (tab === 'achievements') renderAchievements();
-      if (tab === 'halloffame') renderHallOfFame();
-      if (tab === 'transactions') renderTransactions();
-      if (tab === 'export') renderExport();
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      ({ dashboard: renderDashboard, playoffs: renderPlayoffs, achievements: renderAchievements, halloffame: renderHallOfFame, transactions: renderTransactions, export: renderExport })[tab]();
     }
 
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
-    });
-
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
     const themeBtn = document.getElementById('theme-toggle');
     themeBtn.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
     });
-
     setActiveTab('dashboard');
   </script>
 </body>
