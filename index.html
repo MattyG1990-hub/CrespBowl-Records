@@ -153,7 +153,6 @@
       { gw: "GW2", type: "Waiver (In)", manager: "SMG-SMS", in: "Suzuki", out: "Free Agent", pts: 63, rating: "Good", note: "8 pts in GW17" },
       { gw: "GW6", type: "Waiver (In)", manager: "Smallchester United", in: "Silva", out: "Free Agent", pts: 63, rating: "Good", note: "Solid depth" },
       { gw: "GW9", type: "Waiver (In)", manager: "Northern Rose FC", in: "Hill", out: "Free Agent", pts: 54, rating: "OK", note: "Backline cover" },
-      // GW16 Waiver Diffs (30 total rows across GW16-GW17)
       { gw: "GW16", type: "Waiver (In)", manager: "50 Shades of Graham", in: "Palestra", out: "Free Agent", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
       { gw: "GW16", type: "Waiver (Out)", manager: "50 Shades of Graham", in: "Lindelöf", out: "Waivers", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
       { gw: "GW16", type: "Waiver (In)", manager: "Pasty Muncher", in: "Emersonn", out: "Free Agent", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
@@ -170,7 +169,6 @@
       { gw: "GW16", type: "Waiver (In)", manager: "SMG-SMS", in: "Lacroix", out: "Free Agent", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
       { gw: "GW16", type: "Waiver (Out)", manager: "SMG-SMS", in: "Emegha", out: "Waivers", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
       { gw: "GW16", type: "Waiver (Out)", manager: "SMG-SMS", in: "Robertson", out: "Waivers", pts: null, rating: "Synced", note: "Photo-diffed GW16 waiver (Squad_Snapshots)" },
-      // GW17 Waiver Diffs
       { gw: "GW17", type: "Waiver (In)", manager: "50 Shades of Graham", in: "Acheampong", out: "Free Agent", pts: null, rating: "Synced", note: "Photo-diffed GW17 waiver (Squad_Snapshots)" },
       { gw: "GW17", type: "Waiver (In)", manager: "50 Shades of Graham", in: "Chavarria", out: "Free Agent", pts: null, rating: "Synced", note: "Photo-diffed GW17 waiver (Squad_Snapshots)" },
       { gw: "GW17", type: "Waiver (Out)", manager: "50 Shades of Graham", in: "J.Timber", out: "Waivers", pts: null, rating: "Synced", note: "Photo-diffed GW17 waiver (Squad_Snapshots)" },
@@ -188,12 +186,12 @@
     ];
 
     const ACHIEVEMENTS = [
-      { id: "champ", icon: "🏆", title: "League Champion", leader: "TBC – end of playoffs", value: "Pending", detail: "Winner of Grand Final", status: "Pending" },
-      { id: "runnerUp", icon: "🥈", title: "Runner-up", leader: "TBC – end of playoffs", value: "Pending", detail: "Loser of Grand Final", status: "Pending" },
+      { id: "champ", icon: "🏆", title: "Crespbowl Playoff Champion", leader: "TBC – end of playoffs", value: "Pending", detail: "Winner of Crespbowl Final", status: "Pending" },
+      { id: "leagueTitle", icon: "🥇", title: "Overall League Title Winner", leader: "50 Shades of Graham (Live)", value: "1st pre-playoffs", detail: "1st place before playoffs (19/20–25/26 season map TBC)", status: "Live GW17" },
       { id: "toiletBowl", icon: "🚽", title: "Worst Team (Toilet Bowl Winner)", leader: "TBC", value: "Pending", detail: "Winner of Toilet Bowl Final", status: "Pending" },
       { id: "pf", icon: "👑", title: "Highest Total Season Points", leader: "50 Shades of Graham", value: "826 pts", detail: "Leads league PF by +32", status: "Live GW17" },
       { id: "pa", icon: "📉", title: "Most Points Conceded", leader: "Real SociYaDad", value: "794 pts against", detail: "Tied league-high PA with SMG-SMS", status: "Live GW17" },
-      { id: "highGW", icon: "🔥", title: "Highest Single Gameweek Score (Team)", leader: "Northern Rose FC", value: "76 (GW2)", detail: "Joint season-high outing", status: "Record" },
+      { id: "highGW", icon: "🔥", title: "Highest Single Gameweek Score (Team)", leader: "Northern Rose FC & 50 Shades of Graham", value: "76 pts (tied)", detail: "Joint season-high: Northern Rose (GW2) & 50 Shades (GW16)", status: "Record" },
       { id: "lowGW", icon: "❄️", title: "Lowest Single Gameweek Score (Team)", leader: "Smallchester United", value: "20 pts (GW3)", detail: "Season-low outing", status: "Record" },
       { id: "playerGW", icon: "⚡", title: "Highest Individual Player Score (Single GW)", leader: "B.Fernandes (Northern Rose FC)", value: "23 pts (GW2)", detail: "Single-GW player benchmark", status: "Record" },
       { id: "unbeaten", icon: "🛡️", title: "Unbeaten Run – Longest", leader: "Northern Rose FC", value: "8 games (GW8–15)", detail: "Longest streak without defeat", status: "Record" },
@@ -233,23 +231,23 @@
     ];
 
     const CAREER_RECORDS = [
-      { manager: "Michael Small", team: "Smallchester United", seasons: 7, titles: 2, toiletBowls: 0, regSeason1st: 2, top4: 3, avgFinish: 4.3, accolades: "2x Playoff Champion · 2x Reg Season Champ" },
-      { manager: "Jack Rutherford", team: "Deanamo Kiev", seasons: 7, titles: 2, toiletBowls: 1, regSeason1st: 1, top4: 3, avgFinish: 5.0, accolades: "2x Playoff Champion · 1x Toilet Bowl" },
-      { manager: "Kyle Marshall", team: "Northern Rose FC", seasons: 7, titles: 1, toiletBowls: 0, regSeason1st: 1, top4: 6, avgFinish: 3.1, accolades: "1x Playoff Champion · Record 6x Top 4" },
-      { manager: "Jake Baillie", team: "MakeDamnShaw", seasons: 7, titles: 1, toiletBowls: 1, regSeason1st: 1, top4: 1, avgFinish: 6.7, accolades: "1x Playoff Champion · 1x Toilet Bowl" },
-      { manager: "Ben Blackadder", team: "Real SociYaDad", seasons: 5, titles: 0, toiletBowls: 0, regSeason1st: 1, top4: 4, avgFinish: 3.8, accolades: "1x Reg Season Champ · 4x Top 4" },
-      { manager: "Alex Sykes", team: "Pasty Muncher", seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 1, top4: 2, avgFinish: 4.6, accolades: "1x Reg Season Champ · 2x Toilet Bowl" },
-      { manager: "Connor McCarthy", team: "SMG-SMS", seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 0, top4: 3, avgFinish: 4.6, accolades: "2x Runner-up · 2x Toilet Bowl" },
-      { manager: "Matt Graham", team: "50 Shades of Graham", seasons: 7, titles: 0, toiletBowls: 0, regSeason1st: 0, top4: 5, avgFinish: 3.6, accolades: "2x Runner-up · 5x Top 4" }
+      { manager: "Michael Small", team: "Smallchester United", seasons: 7, titles: 2, toiletBowls: 0, regSeason1st: 2, top4: 3, avgFinish: 4.3, accolades: "2x Playoff Champion · 2x League Winner" },
+      { manager: "Jack Rutherford", team: "Deanamo Kiev", seasons: 7, titles: 2, toiletBowls: 1, regSeason1st: 1, top4: 3, avgFinish: 5.0, accolades: "2x Playoff Champion · 1x League Winner · 1x Toilet Bowl" },
+      { manager: "Kyle Marshall", team: "Northern Rose FC", seasons: 7, titles: 1, toiletBowls: 0, regSeason1st: 1, top4: 6, avgFinish: 3.1, accolades: "1x Playoff Champion · 1x League Winner · Record 6x Top 4" },
+      { manager: "Jake Baillie", team: "MakeDamnShaw", seasons: 7, titles: 1, toiletBowls: 1, regSeason1st: 1, top4: 1, avgFinish: 6.7, accolades: "1x Playoff Champion · 1x League Winner · 1x Toilet Bowl" },
+      { manager: "Ben Blackadder", team: "Real SociYaDad", seasons: 5, titles: 0, toiletBowls: 0, regSeason1st: 1, top4: 4, avgFinish: 3.8, accolades: "1x League Winner · 4x Top 4" },
+      { manager: "Alex Sykes", team: "Pasty Muncher", seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 1, top4: 2, avgFinish: 4.6, accolades: "1x League Winner · 2x Toilet Bowl" },
+      { manager: "Connor McCarthy", team: "SMG-SMS", seasons: 7, titles: 0, toiletBowls: 2, regSeason1st: 0, top4: 3, avgFinish: 4.6, accolades: "2x Toilet Bowl" },
+      { manager: "Matt Graham", team: "50 Shades of Graham", seasons: 7, titles: 0, toiletBowls: 0, regSeason1st: 0, top4: 5, avgFinish: 3.6, accolades: "5x Top 4" }
     ];
 
     const HOF_ACHIEVEMENTS_LEDGER = [
       { id: "champ", allTime: "Deanamo Kiev (2) · Smallchester Utd (2)", s19_20: "FC Smoking Pandas", s20_21: "Deanamo Kiev", s21_22: "DiMariaImCominWithYa", s22_23: "Deanamo Kiev", s23_24: "Smallchester Utd", s24_25: "Smallchester Utd", s25_26: "Northern Rose FC", s26_27: "TBC (GW17)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
-      { id: "runnerUp", allTime: "— (First tracked 26/27)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "TBC (GW17)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
+      { id: "leagueTitle", allTime: "Smallchester (2) · 1 each (4 managers)", s19_20: "TBC", s20_21: "TBC", s21_22: "TBC", s22_23: "TBC", s23_24: "TBC", s24_25: "TBC", s25_26: "TBC", s26_27: "50 Shades (Live)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "toiletBowl", allTime: "Pasty Muncher (2) · SMG-SMS (2)", s19_20: "Lingardium Leviosaaa", s20_21: "FC Smoking Pandas", s21_22: "Show us yer Pasty", s22_23: "Sykesbowlpastymuncha", s23_24: "SMG-SMS", s24_25: "Deanamo Kiev", s25_26: "SMG-SMS", s26_27: "TBC (GW17)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "pf", allTime: "50 Shades of Graham (826)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "50 Shades (826)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "pa", allTime: "Real SociYaDad (794)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "Real SociYaDad (794)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
-      { id: "highGW", allTime: "Northern Rose FC (76)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "Northern Rose (76)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
+      { id: "highGW", allTime: "Northern Rose FC & 50 Shades of Graham (76)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "Northern Rose (GW2) & 50 Shades (GW16)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "lowGW", allTime: "Smallchester United (20)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "Smallchester (20)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "playerGW", allTime: "B.Fernandes (23)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "B.Fernandes (23)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
       { id: "unbeaten", allTime: "Northern Rose FC (8)", s19_20: "—", s20_21: "—", s21_22: "—", s22_23: "—", s23_24: "—", s24_25: "—", s25_26: "—", s26_27: "Northern Rose (8)", s27_28: "—", s28_29: "—", s29_30: "—", s30_31: "—" },
@@ -274,6 +272,7 @@
     function renderTicker() {
       const items = [
         "👑 PF Leader: 50 Shades (826)",
+        "🔥 Joint High GW: Northern Rose (GW2) & 50 Shades (GW16) — 76",
         "🏅 MVP: Haaland (126)",
         "💎 Best Waiver: Groß (77)",
         "🤝 Best Trade: Calvert-Lewin (33)",
@@ -318,7 +317,7 @@
           <p><strong>Bench Regret:</strong> ${bench?.total} pts left on bench</p>
           <p><strong>Best Matchup:</strong> vs ${bestRival[0]} (${bestRival[1].w}-${bestRival[1].d}-${bestRival[1].l})</p>
           <p><strong>Nemesis:</strong> vs ${worstRival[0]} (${worstRival[1].w}-${worstRival[1].d}-${worstRival[1].l})</p>
-          ${career ? `<p class="opacity-80 pt-1"><strong>Career:</strong> ${career.titles} Titles · ${career.toiletBowls} Toilet Bowls · ${career.accolades}</p>` : ''}
+          ${career ? `<p class="opacity-80 pt-1"><strong>Career:</strong> ${career.titles} Playoff Titles · ${career.regSeason1st} League Titles · ${career.toiletBowls} Toilet Bowls · ${career.accolades}</p>` : ''}
         </div>
       `;
       modal.classList.remove('hidden');
@@ -530,7 +529,7 @@
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold">Hall of Fame</h2>
-            <p class="text-xs sm:text-sm opacity-75">Career Records & Running Multi-Season Achievement Ledger (all 20 season awards, 2019/20–2030/31)</p>
+            <p class="text-xs sm:text-sm opacity-75">Career Records & Running Multi-Season Achievement Ledger (all 20 season awards, 2019/20–2030/31 · Titles = Crespbowl Final)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button data-hof="ledger" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${state.hofMode==='ledger'?'bg-purple-600 text-white border-purple-500':'border-purple-500/25'}">Achievements Ledger (20)</button>
@@ -540,9 +539,9 @@
 
         ${state.hofMode === 'career' ? `
           <div class="glass-card rounded-2xl p-5 overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm border-collapse min-w-[780px]">
-              <thead><tr class="border-b border-purple-500/20 opacity-75 text-left"><th class="py-2 px-3">Manager</th><th class="py-2 px-3">Team</th><th class="py-2 px-3">Titles</th><th class="py-2 px-3">Toilet Bowls</th><th class="py-2 px-3">Avg Finish</th><th class="py-2 px-3">Accolades</th></tr></thead>
-              <tbody>${CAREER_RECORDS.map(r => `<tr class="border-b border-purple-500/10 hover:bg-purple-500/10 cursor-pointer" data-profile="${r.team}"><td class="py-2.5 px-3 font-bold">${r.manager}</td><td class="py-2.5 px-3">${r.team}</td><td class="py-2.5 px-3 font-extrabold text-[#00ff87]">${r.titles}</td><td class="py-2.5 px-3">${r.toiletBowls}</td><td class="py-2.5 px-3">${r.avgFinish.toFixed(1)}</td><td class="py-2.5 px-3 text-xs opacity-85">${r.accolades}</td></tr>`).join('')}</tbody>
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[880px]">
+              <thead><tr class="border-b border-purple-500/20 opacity-75 text-left"><th class="py-2 px-3">Manager</th><th class="py-2 px-3">Team</th><th class="py-2 px-3">Titles (Playoffs)</th><th class="py-2 px-3">League Titles (1st)</th><th class="py-2 px-3">Toilet Bowls</th><th class="py-2 px-3">Avg Finish</th><th class="py-2 px-3">Accolades</th></tr></thead>
+              <tbody>${CAREER_RECORDS.map(r => `<tr class="border-b border-purple-500/10 hover:bg-purple-500/10 cursor-pointer" data-profile="${r.team}"><td class="py-2.5 px-3 font-bold">${r.manager}</td><td class="py-2.5 px-3">${r.team}</td><td class="py-2.5 px-3 font-extrabold text-[#00ff87]">${r.titles}</td><td class="py-2.5 px-3 font-extrabold text-purple-300">${r.regSeason1st}</td><td class="py-2.5 px-3">${r.toiletBowls}</td><td class="py-2.5 px-3">${r.avgFinish.toFixed(1)}</td><td class="py-2.5 px-3 text-xs opacity-85">${r.accolades}</td></tr>`).join('')}</tbody>
             </table>
           </div>
         ` : `
